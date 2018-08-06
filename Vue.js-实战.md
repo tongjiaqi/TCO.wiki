@@ -693,7 +693,7 @@ var app = new Vue({
 
 1、Vue工程构建 (搭脚手架)
 
-定义：输入命令泛指，运行**Node**并输入指定的命令，或直接打开**CMD**
+定义：输入命令泛指，运行**GIT**并输入指定的命令，或直接打开**CMD**
 
 环境：[NodeJS LTS](https://nodejs.org/en/)、[GIT](https://git-scm.com/)
 

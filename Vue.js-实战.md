@@ -78,13 +78,13 @@ Author：佟佳奇
 
 <h3 id="A1">入坑前置知识储备</h3>
 
-* First！   [JavaScript架构设计模式](http://www.baidu.com)，其中包含MVC、MVVM、面向对象、单例、工厂、观察者等常用模式。
+*     First！    JavaScript架构设计模式，其中包含MVC、MVVM、面向对象、单例、工厂、观察者等常用模式。
 
-* Second！  论[模块化](http://www.baidu.com)的重要性。
+*     Second！   论模块化的重要性。
 
-* Third！   [单页面应用与多页面应用的区别](http://www.baidu.com)、[WEB前端模板引擎](http://www.baidu.com)
+*     Third！    单页面应用与多页面应用的区别、WEB前端模板引擎
 
-* lastly！  能够编写出电商项目中购物车模块，例如**分页，全选，增、减、删，结算，根据数量显示价格**等模块。
+*     lastly！   能够编写出电商项目中购物车模块，例如分页，全选，增、减、删，结算，根据数量显示价格等模块。
 
 <h3 id="A2">Vue有什么不同</h3>
 
@@ -135,12 +135,11 @@ if(showBtn){
 
 　　WEB前端技术在近几年野性成长，新的概念层出不穷，比如ECMAScript6、Node.js、前端工程化等，这些新体系不断优化我们的开发模式，改变我们的编程思想。
 
-　　随着这些技术的普及，`jQuery` + `artTemplate(doT)`/`ejs`/`hogan` + `webpack` 技术栈被许多商业项目用于生产环境。
+　　随着这些技术的普及，`jQuery` + `artTemplate(doT)`/`ejs`/`Handlebars` + `webpack` 技术栈被许多商业项目用于生产环境。
 
 > 这套技术以jQuery为核心,能兼容绝大部分的浏览器。轻量级模版引擎doT等，可以将数据与HTML模板分离。webpack作为模块化解决方案，搞定代码依赖混乱、便于维护及团队协作，同时具备模块打包能力。由于它的简单、高效、实用，至今仍有不少开发者在使用。
 
 　　不过随着项目扩大和时间的推移，出现了更复杂的业务场景。比如[SPA(单页面富应用)](http://www.baidu.com)、组件解耦等。为了提升开发效率，降低维护成本，传统开发模式已经不能完全满足我们的需求，这时就出现了如`Angular`、`React`、`Vue`。
-
 
 <h3 id="A4">Definition</h3>
 

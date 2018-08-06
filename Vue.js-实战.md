@@ -78,13 +78,13 @@ Author：佟佳奇
 
 <h3 id="A1">入坑前置知识储备</h3>
 
-* First！   你要搞清楚，[库与框架](http://www.baidu.com)的区别。
+* First！   [JavaScript架构设计模式](http://www.baidu.com)，其中包含MVC、MVVM、面向对象、单例、工厂、观察者等常用模式。
 
-* Second！  能够明白[MVC与MVVM](http://www.baidu.com)的原理
+* Second！  论[模块化](http://www.baidu.com)的重要性。
 
-* Third！   论[模块化](http://www.baidu.com)的重要性。
+* Third！   [单页面应用与多页面应用的区别](http://www.baidu.com)、[WEB前端模板引擎](http://www.baidu.com)
 
-* lastly！  最好能够编写一套电商的WEB项目，例如购物车的**分页，全选，增、减、删，结算，根据数量显示价格**等模块。
+* lastly！  能够编写出电商项目中购物车模块，例如**分页，全选，增、减、删，结算，根据数量显示价格**等模块。
 
 <h3 id="A2">Vue有什么不同</h3>
 

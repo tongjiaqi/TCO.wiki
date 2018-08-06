@@ -690,5 +690,64 @@ var app = new Vue({
 
 * * *
 <h2 id="C">进阶篇</h2>
+
+1、Vue工程构建 (搭脚手架)
+
+定义：输入命令泛指，运行**Node**并输入指定的命令，或直接打开**CMD**
+
+环境：[NodeJS LTS](https://nodejs.org/en/)、[GIT](https://git-scm.com/)
+
+依赖：webpack、vue、vue-cli，输入命令 `npm install -g webpack vue vue-cli`
+
+> npm: 包管理工具、install: 下载、-g: 代表全局安装
+
+版本：输入命令 `node -v` \ `vue -V`
+
+模板：输入命令 `vue list`
+
+> vue-cli 推荐模板：
+
+* webpack：一个全面的webpack+vue-loader的模板，功能包括热加载，linting,检测和CSS扩展。
+
+* webpack-simple：一个简单webpack+vue-loader的模板，不包含其他功能，让你快速的搭建vue的开发环境。
+
+* browserify：一个全面的Browserify+vueify 的模板，功能包括热加载，linting,单元检测。
+
+* browserify-simple：一个简单Browserify+vueify的模板，不包含其他功能，让你快速的搭建vue的开发环境。
+
+* simple：一个最简单的单页应用模板。
+
+搭建：输入命令 `vue init <template-name> <project-name>`
+
+* `<template-name>`：表示模板名称，vue-cli官方为我们提供了5种模板
+
+* `<project-name>`：标识项目名称，这个你可以根据自己的项目来起名字，如果不输入，默认将当前目录作为项目目录。
+
+**在实际开发中，一般我们都会使用webpack这个模板**
+
+> 输入命令后，(交互式问答) 会询问我们几个简单的选项，我们根据自己的需要进行填写就可以了。
+
+* `? Generate project in current directory? (Y/n)` 是否在当前目录中生成项目 **回车即可**
+
+* `? Target directory exists. Continue? (Y/n)` 当前目录已确认，是否继续 **回车即可**
+
+* `? Project name (project-name)` 项目的名称（默认是文件夹的名称），项目的名称不能有大写，不能有中文，否则会报错 **回车即可**
+
+* `? Project description (A Vue.js project)` 项目描述，中英无限制，描述下项目做什么就OK。**回车即可**
+
+* `? Author` 作者，如果你有配置git的作者，它会读取。**回车即可**
+
+* `? Vue build (Use arrow keys)` 选择打包方式，有两种方式（runtime和standalone），使用默认即可
+
+* `? Install vue-router? (Y/n)` 是否安装路由，一般都要安装 **回车即可**
+
+* `? Use ESLint to lint your code? (Y/n)` 是否启用eslint检测规则，直接输入 **N** ！
+
+* `? Setup unit tests (Y/n)` 是否安装单元测试，直接输入 **N** ！
+
+* `? Setup e2e tests with Nightwatch? (Y/n) ` 是否安装e2e测试，直接输入 **N** ！
+
+* 静候安装，完成后根据提示指令走，输入命令 `npm run dev`
+
 * * *
 <h2 id="D">实战篇</h2>

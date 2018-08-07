@@ -1,8 +1,22 @@
 # Vue.js 进阶篇
 
-<h2 id="C">进阶篇</h2>
+**Vue，是一个MVVM框架，一套构建用户界面的渐进式框架。**
 
-### 1、Vue工程构建 (搭脚手架)
+Author：佟佳奇
+
+编程环境：NodeJS、Git、Google Chrome
+
+开发工具：HBuilder
+
+***
+
+## Content 目录
+
+*   [Vue工程构建](#C1)
+*   [网络通讯请求后台](#C2)
+* * *
+
+<h3 id="C1">Vue工程构建 (搭脚手架)</h3>
 
 定义：输入命令泛指，运行**GIT**并输入指定的命令，或直接打开**CMD**
 
@@ -60,8 +74,7 @@
 
 * 静候安装，完成后根据提示指令走，输入命令 `npm run dev`
 
-
-### 2、网络通讯请求后台
+<h3 id="C2">网络通讯请求后台</h3>
 
 依赖：`axios`、`vue-axios`，输入命令 `npm install --save axios vue-axios`
 

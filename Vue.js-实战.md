@@ -487,7 +487,6 @@ Original message: "Hello"
 
 Computed reversed message: "olleH"
 
-
 <h3 id="B4">组件</h3>
 
 
@@ -696,7 +695,7 @@ var app = new Vue({
 
 环境：[NodeJS LTS](https://nodejs.org/en/)、[GIT](https://git-scm.com/)
 
-依赖：webpack、vue、vue-cli，输入命令 `npm install -g webpack vue vue-cli`
+依赖：`webpack`、`vue`、`vue-cli`，输入命令 `npm install -g webpack vue vue-cli`
 
 > npm: 包管理工具、install: 下载、-g: 代表全局安装
 
@@ -747,6 +746,39 @@ var app = new Vue({
 * `? Setup e2e tests with Nightwatch? (Y/n) ` 是否安装e2e测试，直接输入 **N** ！
 
 * 静候安装，完成后根据提示指令走，输入命令 `npm run dev`
+
+
+2、网络通讯请求后台
+
+依赖：`axios`、`vue-axios`，输入命令 `npm install --save axios vue-axios`
+
+配置：进入main.js置入代码
+
+    //引入依赖
+    import axios from 'axios'
+    import VueAxios from 'vue-axios'
+    //配置全局接口统一前缀
+    axios.defaults.baseURL = "http://localhost:8080/kids/"
+    //注册
+    Vue.use(VueAxios,axios)
+    //导入
+    new Vue({
+      axios
+    })
+    
+使用：在脚手架里面的用法！
+
+    Vue.axios.get(api).then((response) => {
+      console.log(response.data)
+    })
+ 
+    this.axios.get(api).then((response) => {
+     console.log(response.data)
+    })
+ 
+    this.$http.get(api).then((response) => {
+     console.log(response.data)
+    })
 
 * * *
 <h2 id="D">实战篇</h2>

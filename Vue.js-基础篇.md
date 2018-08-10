@@ -20,7 +20,7 @@ Author：佟佳奇
 
 * * *
 
-<h3 id="B1">Hello World</h3>
+<h2 id="B1">Hello World</h2>
 
 　　学习任何一种框架，实现一个Hello World应用，是最快了解该框架特性的途径。
 
@@ -121,7 +121,7 @@ var app = new Vue({
 
 > Vue 将会递归将 data 的属性转换为 getter/setter，从而让 data 的属性能够**响应数据变化**。
 
-<h3 id="B2">内置指令</h3>
+<h2 id="B2">内置指令</h2>
 
 　　概念：指令（Directives）是 vue 自定以 `v-` 开头的**自定义属性**，每个不同的属性都有各自不同的意义和功能。它绑定一个表达式，并就并将一些特性应用到DOM上，其主要职责就是当其表达式的值改变时，相应将某些行为应用到DOM上。
 
@@ -137,7 +137,7 @@ var app = new Vue({
 
 * [绑定、监听、语法糖](#Directives4)：v-bind、v-on
 
-<h4 id='Directives1'>1、数据渲染</h4>
+<h3 id='Directives1'>1、数据渲染</h3>
 
 ```html
 <div id="app">
@@ -183,7 +183,7 @@ var app = new Vue({
 
 * 除了v-model其他皆是单向数据绑定。数据对象上的值改变，插值会发生变化，但是当插值发生变化并不会影响数据对象的值。
 
-<h4 id='Directives2'>2、条件渲染</h4>
+<h3 id='Directives2'>2、条件渲染</h3>
 
 ```html
 <div id="app">
@@ -211,7 +211,7 @@ var app = new Vue({
 </script>
 ```
 
-<h4 id='Directives3'>3、特殊指令</h4>
+<h3 id='Directives3'>3、特殊指令</h3>
 
 ```html
 <style>
@@ -234,7 +234,7 @@ var app = new Vue({
 </script>
 ```
 
-<h4 id='Directives4'>4、绑定、监听、语法糖</h4>
+<h3 id='Directives4'>4、绑定、监听、语法糖</h3>
 
 * 属性绑定：v-bind
 
@@ -286,7 +286,7 @@ var app = new Vue({
 </script>
 ```
 
-<h3 id="B3">计算属性</h3>
+<h2 id="B3">计算属性</h2>
 
 　　模板内的表达式非常便利，但是设计它们的初衷是用于简单运算的。在模板中放入太多的逻辑会让模板过重且难以维护。例如：
 
@@ -328,38 +328,89 @@ Original message: "Hello"
 
 Computed reversed message: "olleH"
 
-<h3 id="B4">组件</h3>
+<h2 id="B4">组件</h2>
 
+　　**组件(Component)是Vue.js最核心的功能**
 
-#### 组件基础
+### 1、为何要使用组件
+
+业务场景：
+
+![](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/TIMS.png)
+
+编程问题：
+
+　　一个简易聊天界面内有一些标准控件，如关闭按钮、输入框、发送按钮等，有的同学就要问了...
+
+　　乙：有什么难的不就是几个div，input吗，为什么非要用到组件呢。
+
+　　甲：好，现在需求升级，比如说这几个控件再别的地方要用到。
+
+　　乙：没问题，复制粘贴呗。
+
+　　甲：那如果输入框要带数据验证，按钮的图标支持自定义呢？
+
+　　乙：这样用JavaScript封装后一起复制吧。
+
+　　甲：等项目完结，产品经理说，所有使用输入框的都需要改成回车键提交。
+
+　　乙：好吧，给我一点时间，我一个个加上去。
+
+　　上面的需求虽然有些变态，但却在业务中很常见，那就是一些组件、功能的复用。没错，Vue.js的组件就是提高重用性的，让代码可复用。使用Vue组件，再也不用怕产品经理的奇葩需求了。
 
 > 随着模块化开发的理念越来越被开发者所重视，如何快速高效的开发项目成为了开发中所要注意的重点。在vue.js中组件系统作为一个重要的概念，它提供的组件可以独立、重复的使用来构建大型的应用。组件可以扩展HTML元素，封装可重用的HTML代码，我们可以将组件看作自定义的HTML元素。
 
-* 组件使用步骤
+### 2、组件用法
 
-1. 使用 Vue.extend()创建组件构造器
+   在使用组件之前，确保已经建立好(根)实例，然后注册组件，之后才能调用，注册组件有两种方式，全局注册与局部注册。
 
-2. 使用 Vue.componnet()注册组件
+   #### 全局注册
 
-3. 在 Vue的实例作用域范围内使用组件
+    <div id="app">
+      <my-component></my-component>
+    </div>
 
-```html
-<div id="app">
-    <my-component></my-component>
-</div>
-<script>
-    // 创建组件构造器
-    var myComponent = Vue.extend({
-        template: '<div>this is a component!</div>'
-    });
-    // 全局注册组件
-    Vue.component('my-component', myComponent)
+    <script>
+      Vue.component('my-component',{
+        // 选项
+        template:"<p>来自全局组件的内容</p>"
+      })
+      var app = new Vue({
+        el:'#app'
+      })
+    </script>
 
-    var app = new Vue({
-        el: '#app'
-    })
-</script>
-```
+　　my-component 就是注册的组件自定义标签名称，推荐使用小写加减号分割的形式命名。
+
+　　要在父实例中使用这个组件，必须要在实例创建前注册，之后就可以用<my-component></my-component>的形式来使用组件，在组件选项中添加template就可以显示内容了。
+
+　　注意template的DOM结构必须被一个元素包含也就是html标签，否则无法渲染。
+
+　　最后渲染的结果是
+
+    <div id="app">
+      <p>来自全局组件的内容</p>
+    </div>
+
+#### 局部注册
+
+　　在Vue实例中，使用components选项可注册局部组件，注册后的组件只有在该实例作用域下有效。组件中还可再次使用components选项，达到组件嵌套的作用，示例代码如下。
+
+    <div id="app">
+     <my-component></my-component>
+    </div>
+
+    <script>
+      var Child = {
+        template:'来自局部组件的内容'
+      }
+      var app = new Vue({
+        el:'#app',
+        components: {
+         "my-component": Child
+        }
+      })
+    </script>
 
 #### 组件通讯
 

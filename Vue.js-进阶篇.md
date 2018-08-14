@@ -80,29 +80,37 @@ Author：佟佳奇
 
 配置：进入main.js置入代码
 
-    //引入依赖
-    import axios from 'axios'
-    import VueAxios from 'vue-axios'
-    //注册
-    Vue.use(VueAxios,axios)
-    //导入
-    new Vue({
-      axios
-    })
+
+```javascript
+  //引入依赖
+  import axios from 'axios'
+  import VueAxios from 'vue-axios'
+  //注册
+  Vue.use(VueAxios,axios)
+  //导入
+  new Vue({
+    axios
+  })
+```
+    
     
 使用：在脚手架里面的用法！
 
-    axios.get('api',{params}).then((response) => {
-      console.log(response);
-    }).catch(function (error) {
-      console.log(error);
-    });
+```javascript
+axios.get('api',{params}).then((response) => {
+  console.log(response);
+  }).catch(function (error) {
+  console.log(error);
+});
 
-    axios.post('api',{params}).then((response) => {
-      console.log(response);
-    }).catch(function (error) {
-      console.log(error);
-    });
+axios.post('api',{params}).then((response) => {
+  console.log(response);
+}).catch(function (error) {
+  console.log(error);
+});
+```
+
+    
 
     then()处理响应，catch()处理错误
 
@@ -124,23 +132,25 @@ Author：佟佳奇
 
 　　在普通用法中，then()处理响应，catch()处理错误，通过拦截器，可以提前判断，并返回二者之一。
 
-    // 请求时的拦截器
-    axios.interceptors.request.use(config => {
-      NProgress.start() // 这里可以加一些动作, 比如来个进度条开始动作
-      return config
-    }, error => {
-      return Promise.reject(error)
-    })
 
-    // 请求完成后的拦截器
-    axios.interceptors.response.use(response => {
-      return response
-    }, error => {
-      // 这里我们把错误信息扶正, 后面就不需要写 catch 了
-      return Promise.resolve(error.response)
-    })
+```javascript
+// 请求时的拦截器
+axios.interceptors.request.use(config => {
+  NProgress.start() // 这里可以加一些动作, 比如来个进度条开始动作
+  return config
+  }, error => {
+  return Promise.reject(error)
+})
 
-
+// 请求完成后的拦截器
+axios.interceptors.response.use(response => {
+    return response
+  }, error => {
+  // 这里我们把错误信息扶正, 后面就不需要写 catch 了
+  return Promise.resolve(error.response)
+})
+```
+    
    **`return response` 返回对象**
 
     {
@@ -158,7 +168,8 @@ Author：佟佳奇
 
 　　封装 4、请求封装
 
-    export default {
+```javascript
+export default {
       post(url, data) {
         return axios({
             method: 'post', // 请求协议
@@ -183,7 +194,8 @@ Author：佟佳奇
         })
       }
     }
-    
+```
+
 > 这里的 data 为什么需要用qs.stringify(data)包一下, 主要是配合下面headers里的Content-Type, 转成表单提交, 让后端可以直接用 $_POST 拿到数据这样, 一个大概的封装就完成了
 
 
@@ -191,7 +203,9 @@ Author：佟佳奇
 
 　　我们先处理来自网络或者服务器的错误, 定义一个checkStatus函数
 
-    function checkStatus(response) {
+
+```javascript
+function checkStatus(response) {
       // 这里可以加一些动作, 比如来个进度条结束动作
       NProgress.done()
       // 如果 http 状态码正常, 则直接返回数据
@@ -215,16 +229,22 @@ Author：佟佳奇
       //    data: response.statusText,
       //}
     }
+```
+
+    
 
 　　再来处理来自程序端的错误, 创建一个checkCode的函数
 
-    function checkCode(res) {
-      // 如果状态 code 异常(这里已经包括网络错误, 服务器错误, 后端抛出的错误), 可以弹出一个错误提示, 告诉用户
-      if (res.data.code !== 200) { // 或者是res.code, 视上面你返回的数据来决定
-        alert(res.data.message)
-      }
-      return res
-    }
+
+```javascript
+function checkCode(res) {
+  // 如果状态 code 异常(这里已经包括网络错误, 服务器错误, 后端抛出的错误), 可以弹出一个错误提示, 告诉用户
+  if (res.data.code !== 200) { // 或者是res.code, 视上面你返回的数据来决定
+    alert(res.data.message)
+  }
+  return res
+}
+```
 
 * checkStatus() 链式处理第一步，判断http状态码是否正常，和拦截器一样，请求正常则返回响应，请求异常则返回错误，最后返回结果给checkCode()。
 

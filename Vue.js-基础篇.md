@@ -61,7 +61,7 @@ Author：佟佳奇
 ```html
 <div id="app">
   {{ number/10 }}
-  {{ if ? '确定' : '取消' }}
+  {{ isOK ? '确定' : '取消' }}
 </div>
 <script>
     var app = new Vue({

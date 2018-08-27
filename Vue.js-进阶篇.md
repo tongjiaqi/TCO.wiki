@@ -13,7 +13,8 @@ Author：佟佳奇
 ## Content 目录
 
 *   [Vue工程构建](#C1)
-*   [网络通讯请求后台](#C2)
+*   [Vue路由搭建](#C2)
+*   [网络通讯请求后台](#C3)
 * * *
 
 <h3 id="C1">Vue工程构建 (搭脚手架)</h3>
@@ -72,14 +73,81 @@ Author：佟佳奇
 
 * `? Setup e2e tests with Nightwatch? (Y/n) ` 是否安装e2e测试，直接输入 **N** ！
 
-* 静候安装，完成后根据提示指令走，输入命令 `npm run dev`
+* 询问是否安装时，直接选择npm install安装，完成后根据提示指令输入命令 `npm run dev`
 
-<h3 id="C2">网络通讯请求后台</h3>
+***
+
+<h3 id="C2">Vue路由搭建</h3>
+
+　　如果你完成了上面的工程构建，可以跳过该步骤
+
+1、安装路由
+
+　　命令：`npm install --save vue-router `
+
+　　安装过后，我们即可在文件 `package.json` 的 `dependencies` 内看到vue-router和版本 。
+
+2、路由配置
+
+　　2.1 新增文件路径：src/router/index.js   （如果没有自行创建文件）
+
+```javascript
+//引入Vue
+import Vue from 'vue'
+//引入插件
+import Router from 'vue-router'
+//引入模板
+import HelloWorld from '@/components/HelloWorld'
+//注册
+Vue.use(Router)
+
+export default new Router({
+  routes: [
+    {
+      path: '/',                //匹配路径
+      name: 'HelloWorld',       //命名路由
+      component: HelloWorld     //组件映射
+    }
+  ]
+})
+```
+![routerIndex](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/routerIndex.png)
+
+　　2.2 修改文件内容：main.js
+```javascript
+
+//引入router文件
+import router from './router'
+
+//在 new Vue 内注册路由
+new Vue({
+  el: '#app',
+  router, //注册路由
+  components: { App },
+  template: '<App/>'
+})
+```
+
+![VueMainRouter](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/VueMainRouter.png)
+
+
+**接下来，就可以通过路径来切换我们的页面了！**
+
+　　进入项目目录，运行CMD，输入指令 `npm run dev`，运行成功后终端会给出网址，复制然后再浏览器运行
+
+　　切记：项目在运行中时，不得退出终端。
+
+![NpmRunDev](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/NpmRunDev.png)
+
+![http](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/http.png)
+
+***
+
+<h3 id="C3">网络通讯请求后台</h3>
 
 依赖：`axios`、`vue-axios`，输入命令 `npm install --save axios vue-axios`
 
 配置：进入main.js置入代码
-
 
 ```javascript
   //引入依赖

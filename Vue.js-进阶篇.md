@@ -14,7 +14,8 @@ Author：佟佳奇
 
 *   [Vue工程构建](#C1)
 *   [Vue路由搭建](#C2)
-*   [网络通讯请求后台](#C3)
+*   [Vue路由解析](#c3)
+*   [网络通讯请求后台](#C4)
 * * *
 
 <h3 id="C1">Vue工程构建 (搭脚手架)</h3>
@@ -79,7 +80,7 @@ Author：佟佳奇
 
 <h3 id="C2">Vue路由搭建</h3>
 
-　　如果你完成了上面的工程构建，可以跳过该步骤
+　　由于Vue-cli工程在搭建时询问过是否安装，如若安装将会帮你自动配置路由，若已配置可跳过该篇到[Vue路由解析](#c3)。
 
 1、安装路由
 
@@ -141,9 +142,46 @@ new Vue({
 
 ![http](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/http.png)
 
+
+<h3 id="c3">Vue路由解析</h3>
+
+　　输入网址后，页面是如何输出内容的？ 如何显示我自己的写的页面呢？
+
+　　还记得我们怎么配置路由的吗？
+
+　　文件：src/router/index.js
+
+```javascript
+import Vue from 'vue'
+import Router from 'vue-router'
+
+//此处就是引入的组件，当前共引入2个组件
+import HelloWorld from '@/components/HelloWorld'
+import index from '@/components/index'
+
+Vue.use(Router)
+
+export default new Router({
+  routes: [
+    {
+      path: '/',           //所对应的网址就是：http://localhost:8080/#/
+      name: 'HelloWorld',
+      component: HelloWorld
+    },
+    {
+      path: '/index',      //所对应的网址就是：http://localhost:8080/#/index
+      name: 'index',
+      component: index
+    }
+  ]
+})
+```
+
+![routerJS](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/routerJS.png)
+
 ***
 
-<h3 id="C3">网络通讯请求后台</h3>
+<h3 id="C4">网络通讯请求后台</h3>
 
 依赖：`axios`、`vue-axios`，输入命令 `npm install --save axios vue-axios`
 
@@ -160,8 +198,7 @@ new Vue({
     axios
   })
 ```
-    
-    
+   
 使用：在脚手架里面的用法！
 
 ```javascript

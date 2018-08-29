@@ -84,7 +84,7 @@ Author：佟佳奇
 
 　　路由起步，如何搭建并使用。（见文档[路由搭建](#C2-1)篇）
 
-　　vue-router有三个要素：路由map、路由视图、路由导航。
+　　敲黑板：vue-router有三个要素：路由map、路由视图、路由导航。
 
 　　1. 路由map指路由与组件的映射关系；（见文档[路由解析](#C2-2)篇）
 
@@ -95,7 +95,7 @@ Author：佟佳奇
 
 <h3 id="C2-1">Vue路由搭建</h3>
 
-　　由于Vue-cli工程在搭建时询问过是否安装，如若安装将会帮你自动配置路由，若已配置可跳过该篇到[Vue路由解析](#c3)。
+　　Vue-cli工程在搭建时安装Vue-router将会帮你自动配置路由，可跳过此章节到[Vue路由解析](#c3)。
 
 1、安装路由
 
@@ -157,7 +157,6 @@ new Vue({
 
 ![http](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/http.png)
 
-
 <h3 id="C2-2">Vue路由解析</h3>
 
 　　输入网址后，页面是如何输出内容的？ 如何显示我自己的写的页面呢？
@@ -192,11 +191,56 @@ export default new Router({
 })
 ```
 
-![routerJS](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/routerJS.png)
-
-
+![routerJS](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/vue-routerJS.png)
 
 <h3 id="C2-3">Vue路由视图</h3>
+
+　　定义：路由视图指路由映射对应组件的渲染位置
+
+　　思考：我们运行项目后打开网页，无论是默认首页也好切换路由也罢，它内容是如何呈现出来的呢？
+
+　　实际上，在代码中，我们且看App.vue文件
+
+```html
+<div id="app">
+  <router-view></router-view>
+</div>
+```
+
+![路由视图](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/%E8%B7%AF%E7%94%B1%E8%A7%86%E5%9B%BE.png)
+
+　　<router-view> 是一个顶级的外链，它会渲染一个和顶级路由匹配的组件。
+
+　　顶级路由与嵌套路由
+
+```javascript
+export default new Router({
+  routes: [
+    {
+      path: '/',
+      name: 'HelloWorld',
+      component: HelloWorld
+    },
+    {
+      path: '/index',
+      name: 'index',
+      component: index,
+      children: [
+        {
+          // ↓ 嵌套路由应为相对路径，且不必包含顶级路由；
+          // ↓ 因为在生成路由时，主路由上的path会被自动添加到子路由之前，
+          // ↓ 所以子路由上的path不用在重新声明主路由上的path了。
+          path: 'Me',  
+          name: 'Me',
+          component: Me
+        }
+      ]
+    }
+  ]
+})
+```
+
+
 
 <h3 id="C2-4">Vue路由导航</h3>
 

@@ -13,10 +13,11 @@ Author：佟佳奇
 ## Content 目录
 
 *   [Vue工程构建](#C1)
-*   Vue路由
-    *   [Vue路由搭建](#C2)
-    *   [Vue路由解析](#c3)
-*   [网络通讯请求后台](#C4)
+*   [Vue路由](#C2)
+    *   [Vue路由搭建](#C2-1)
+    *   [Vue路由解析](#C2-2)
+    *   [Vue路由视图](#C2-3)
+*   [网络通讯请求后台](#C3)
 * * *
 
 <h3 id="C1">Vue工程构建 (搭脚手架)</h3>
@@ -79,7 +80,20 @@ Author：佟佳奇
 
 ***
 
-<h3 id="C2">Vue路由搭建</h3>
+<h3 id="C2">Vue路由</h3>
+
+　　路由起步，如何搭建并使用。（见文档[路由搭建](#C2-1)篇）
+
+　　vue-router有三个要素：路由map、路由视图、路由导航。
+
+　　1. 路由map指路由与组件的映射关系；（见文档[路由解析](#C2-2)篇）
+
+　　2. 路由视图指路由映射对应组件的渲染位置；（见文档[路由视图](#C2-3)篇）
+
+　　3. 路由导航指可以使地址栏发生变化的导航链接。（见文档[路由导航](#C2-4)篇）
+
+
+<h3 id="C2-1">Vue路由搭建</h3>
 
 　　由于Vue-cli工程在搭建时询问过是否安装，如若安装将会帮你自动配置路由，若已配置可跳过该篇到[Vue路由解析](#c3)。
 
@@ -144,7 +158,7 @@ new Vue({
 ![http](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/http.png)
 
 
-<h3 id="c3">Vue路由解析</h3>
+<h3 id="C2-2">Vue路由解析</h3>
 
 　　输入网址后，页面是如何输出内容的？ 如何显示我自己的写的页面呢？
 
@@ -180,9 +194,15 @@ export default new Router({
 
 ![routerJS](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/routerJS.png)
 
+
+
+<h3 id="C2-3">Vue路由视图</h3>
+
+<h3 id="C2-4">Vue路由导航</h3>
+
 ***
 
-<h3 id="C4">网络通讯请求后台</h3>
+<h3 id="C3">网络通讯请求后台</h3>
 
 依赖：`axios`、`vue-axios`，输入命令 `npm install --save axios vue-axios`
 

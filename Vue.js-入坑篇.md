@@ -167,7 +167,6 @@ npm install -g webpack vue vue-cli
 
 * * *
 
-
 [返回目录](https://github.com/tongjiaqi/Training-Course-Outline/wiki/%E5%89%8D%E7%AB%AF%E6%A1%86%E6%9E%B6) 
 
 下一篇: [Vue基础篇](https://github.com/tongjiaqi/Training-Course-Outline/wiki/Vue.js-%E5%9F%BA%E7%A1%80%E7%AF%87)

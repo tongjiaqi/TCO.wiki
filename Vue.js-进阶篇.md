@@ -422,3 +422,11 @@ function checkCode(res) {
 链式处理第二步，处理上一步的结果，分别处理网络异常，以及后端返回的异常。
 
 **完整代码.. 后续直接放在github里**
+
+***
+
+上一篇: [Vue进阶篇](https://github.com/tongjiaqi/Training-Course-Outline/wiki/Vue.js-%E8%BF%9B%E9%98%B6%E7%AF%87)
+
+[返回目录](https://github.com/tongjiaqi/Training-Course-Outline/wiki/%E5%89%8D%E7%AB%AF%E6%A1%86%E6%9E%B6) 
+
+下一篇: [Vue实战篇](https://github.com/tongjiaqi/Training-Course-Outline/wiki/Vue.js-%E5%AE%9E%E6%88%98%E7%AF%87)

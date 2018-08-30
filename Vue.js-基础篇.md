@@ -577,3 +577,11 @@ var app = new Vue({
 10. destroyed
 
 　　Vue 实例销毁后调用。调用后，Vue 实例指示的所有东西都会解绑定，所有的事件监听器会被移除，所有的子实例也会被销毁。
+
+***
+
+上一篇: [Vue入坑](https://github.com/tongjiaqi/Training-Course-Outline/wiki/Vue.js-%E5%85%A5%E5%9D%91%E7%AF%87)
+
+[返回目录](https://github.com/tongjiaqi/Training-Course-Outline/wiki/%E5%89%8D%E7%AB%AF%E6%A1%86%E6%9E%B6) 
+
+下一篇: [Vue进阶篇](https://github.com/tongjiaqi/Training-Course-Outline/wiki/Vue.js-%E8%BF%9B%E9%98%B6%E7%AF%87)

@@ -18,8 +18,8 @@ Author：佟佳奇
     *   [Vue 路由解析](#C2-2)
     *   [Vue 路由视图](#C2-3)
 *   [Swiper 实现轮播图](#C3)
-*   [Echarts 数据可视化](#C3)
-*   [Axios 网络请求](#C4)
+*   [Echarts 数据可视化](#C4)
+*   [Axios 网络请求](#C5)
 * * *
 
 <h3 id="C1">Vue 工程构建 (搭脚手架)</h3>
@@ -249,6 +249,62 @@ export default new Router({
 ***
 
 <h3 id="C3">swiper 实现轮播图</h3>
+
+依赖：`swiper `，输入命令 `npm install --save swiper `
+
+配置：进入main.js置入代码
+
+```javascript
+import Vue from 'vue'
+import 'swiper/dist/css/swiper.css';
+```
+
+在组件中使用
+
+```html
+<div class="swiper-container">
+    <div class="swiper-wrapper">
+        <div class="swiper-slide">Slide 1</div>
+        <div class="swiper-slide">Slide 2</div>
+        <div class="swiper-slide">Slide 3</div>
+    </div>
+    <!-- 如果需要分页器 -->
+    <div class="swiper-pagination"></div>
+    
+    <!-- 如果需要导航按钮 -->
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+    
+    <!-- 如果需要滚动条 -->
+    <div class="swiper-scrollbar"></div>
+</div>
+```
+
+```javascript
+import Vue from 'vue'
+import 'swiper/dist/css/swiper.css';
+```
+
+在组件中使用
+
+```javascript
+import Swiper from 'swiper';
+export default {
+  mounted(){
+    new Swiper ('.swiper-container', {
+      loop: true,
+      // 如果需要分页器
+      pagination: '.swiper-pagination',
+      // 如果需要前进后退按钮
+      nextButton: '.swiper-button-next',
+      prevButton: '.swiper-button-prev',
+      // 如果需要滚动条
+      scrollbar: '.swiper-scrollbar',
+    })        
+  }
+}
+```
+
 
 ***
 

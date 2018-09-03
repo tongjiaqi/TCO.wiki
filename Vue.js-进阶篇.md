@@ -17,7 +17,7 @@ Author：佟佳奇
     *   [Vue路由搭建](#C2-1)
     *   [Vue路由解析](#C2-2)
     *   [Vue路由视图](#C2-3)
-*   [网络通讯请求后台](#C3)
+*   [Axios网络请求](#C3)
 * * *
 
 <h3 id="C1">Vue工程构建 (搭脚手架)</h3>
@@ -246,7 +246,7 @@ export default new Router({
 
 ***
 
-<h3 id="C3">网络通讯请求后台</h3>
+<h3 id="C3">Axios网络请求</h3>
 
 依赖：`axios`、`vue-axios`，输入命令 `npm install --save axios vue-axios`
 

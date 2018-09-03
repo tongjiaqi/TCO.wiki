@@ -264,16 +264,31 @@ export default new Router({
   })
 ```
    
-使用：在脚手架里面的用法！
+使用：在脚手架中，Vue组件内调用的用法
+
+说明：then()处理响应，catch()处理错误
+
+<h5>GET请求方式</h5>
 
 ```javascript
-axios.get('api',{params}).then((response) => {
+this.axios.get('http://jsonplaceholder.typicode.com/users',{
+    firstName: 'Tong',
+    lastName: 'JiaQi'
+  }).then((response) => {
   console.log(response);
   }).catch(function (error) {
   console.log(error);
 });
+```
 
-axios.post('api',{params}).then((response) => {
+<h5>POST请求方式</h5>
+
+```javascript
+// post 需要URLSearchParams传参，并且URLSearchParams兼容性并不高，后期需要babel来转换
+var params = new URLSearchParams();
+params.append('firstName', 'Tong');
+params.append('lastName', 'JiaQi');
+this.axios.post('http://jsonplaceholder.typicode.com/users',params).then((response) => {
   console.log(response);
 }).catch(function (error) {
   console.log(error);
@@ -281,8 +296,6 @@ axios.post('api',{params}).then((response) => {
 ```
 
     
-
-    then()处理响应，catch()处理错误
 
 
 封装：新建一个文件命名为api.js与main.js同级，并在main.js引入api.js。
@@ -305,7 +318,7 @@ axios.post('api',{params}).then((response) => {
 
 ```javascript
 // 请求时的拦截器
-axios.interceptors.request.use(config => {
+this.axios.interceptors.request.use(config => {
   NProgress.start() // 这里可以加一些动作, 比如来个进度条开始动作
   return config
   }, error => {
@@ -313,7 +326,7 @@ axios.interceptors.request.use(config => {
 })
 
 // 请求完成后的拦截器
-axios.interceptors.response.use(response => {
+this.axios.interceptors.response.use(response => {
     return response
   }, error => {
   // 这里我们把错误信息扶正, 后面就不需要写 catch 了

@@ -17,7 +17,8 @@ Author：佟佳奇
     *   [Vue路由搭建](#C2-1)
     *   [Vue路由解析](#C2-2)
     *   [Vue路由视图](#C2-3)
-*   [Axios网络请求](#C3)
+*   [Echarts数据可视化](#C3)
+*   [Axios网络请求](#C4)
 * * *
 
 <h3 id="C1">Vue工程构建 (搭脚手架)</h3>
@@ -246,7 +247,57 @@ export default new Router({
 
 ***
 
-<h3 id="C3">Axios网络请求</h3>
+<h3 id="C3">Echarts数据可视化</h3>
+
+依赖：`Echarts`，输入命令 `npm install --save echarts`
+
+配置：[强制]按需引入，因为如果全局引入会将所有的echarts图表打包，导致体积过大。
+
+<s>全局引入：`Vue.prototype.echarts = echarts`</s>
+
+按需引入：
+```html
+<div id="myChart"></div>
+```
+
+```javascript
+// 引入基本模板
+let echarts = require('echarts/lib/echarts')
+// 引入柱状图组件
+require('echarts/lib/chart/bar')
+// 引入提示框组件
+require('echarts/lib/component/tooltip')
+//引入title组件
+require('echarts/lib/component/title')
+export default {
+  mounted() {
+    // 基于准备好的dom，初始化echarts实例
+    let myChart = echarts.init(document.getElementById('myChart'))
+    // 绘制图表
+    myChart.setOption({
+      title: { text: 'ECharts 入门示例' },
+      tooltip: {},
+      xAxis: {
+        data: ["衬衫", "羊毛衫", "雪纺衫", "裤子", "高跟鞋", "袜子"]
+      },
+      yAxis: {},
+      series: [{
+        name: '销量',
+        type: 'bar',
+        data: [5, 20, 36, 10, 10, 20]
+      }]
+    });
+  }
+}
+```
+
+可以按需引入的模块列表见 https://github.com/ecomfe/echarts/blob/master/index.js
+
+
+
+***
+
+<h3 id="C4">Axios网络请求</h3>
 
 依赖：`axios`、`vue-axios`，输入命令 `npm install --save axios vue-axios`
 

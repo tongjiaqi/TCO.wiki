@@ -12,16 +12,17 @@ Author：佟佳奇
 
 ## Content 目录
 
-*   [Vue工程构建](#C1)
-*   [Vue路由](#C2)
-    *   [Vue路由搭建](#C2-1)
-    *   [Vue路由解析](#C2-2)
-    *   [Vue路由视图](#C2-3)
-*   [Echarts数据可视化](#C3)
-*   [Axios网络请求](#C4)
+*   [Vue 工程构建](#C1)
+*   [Vue 路由](#C2)
+    *   [Vue 路由搭建](#C2-1)
+    *   [Vue 路由解析](#C2-2)
+    *   [Vue 路由视图](#C2-3)
+*   [Swiper 实现轮播图](#C3)
+*   [Echarts 数据可视化](#C3)
+*   [Axios 网络请求](#C4)
 * * *
 
-<h3 id="C1">Vue工程构建 (搭脚手架)</h3>
+<h3 id="C1">Vue 工程构建 (搭脚手架)</h3>
 
 定义：输入命令泛指，运行**GIT**并输入指定的命令，或直接打开**CMD**
 
@@ -81,7 +82,7 @@ Author：佟佳奇
 
 ***
 
-<h3 id="C2">Vue路由</h3>
+<h3 id="C2">Vue 路由</h3>
 
 　　路由起步，如何搭建并使用。（见文档[路由搭建](#C2-1)篇）
 
@@ -94,7 +95,7 @@ Author：佟佳奇
 　　3. 路由导航指可以使地址栏发生变化的导航链接。（见文档[路由导航](#C2-4)篇）
 
 
-<h3 id="C2-1">Vue路由搭建</h3>
+<h3 id="C2-1">Vue 路由搭建</h3>
 
 　　Vue-cli工程在搭建时安装Vue-router将会帮你自动配置路由，可跳过此章节到[Vue路由解析](#c3)。
 
@@ -158,7 +159,7 @@ new Vue({
 
 ![http](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/http.png)
 
-<h3 id="C2-2">Vue路由解析</h3>
+<h3 id="C2-2">Vue 路由解析</h3>
 
 　　输入网址后，页面是如何输出内容的？ 如何显示我自己的写的页面呢？
 
@@ -194,7 +195,7 @@ export default new Router({
 
 ![routerJS](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/vue-routerJS.png)
 
-<h3 id="C2-3">Vue路由视图</h3>
+<h3 id="C2-3">Vue 路由视图</h3>
 
 　　定义：路由视图指路由映射对应组件的渲染位置
 
@@ -243,11 +244,15 @@ export default new Router({
 
 
 
-<h3 id="C2-4">Vue路由导航</h3>
+<h3 id="C2-4">Vue 路由导航</h3>
 
 ***
 
-<h3 id="C3">Echarts数据可视化</h3>
+<h3 id="C3">swiper 实现轮播图</h3>
+
+***
+
+<h3 id="C4">Echarts 数据可视化</h3>
 
 依赖：`Echarts`，输入命令 `npm install --save echarts`
 
@@ -293,11 +298,9 @@ export default {
 
 可以按需引入的模块列表见 https://github.com/ecomfe/echarts/blob/master/index.js
 
-
-
 ***
 
-<h3 id="C4">Axios网络请求</h3>
+<h3 id="C5">Axios 网络请求</h3>
 
 依赖：`axios`、`vue-axios`，输入命令 `npm install --save axios vue-axios`
 

@@ -24,4 +24,7 @@ helloworld.js
 
 正常的话，就会在终端输出 Hello World
 
+
+helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
+
 ![HelloWorld](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/NodeJS/HelloWorld.gif)

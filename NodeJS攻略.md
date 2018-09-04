@@ -22,3 +22,5 @@ helloworld.js
  node helloworld.js
 ```
 
+正常的话，就会在终端输出 Hello World
+

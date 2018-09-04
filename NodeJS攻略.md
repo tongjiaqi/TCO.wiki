@@ -24,3 +24,4 @@ helloworld.js
 
 正常的话，就会在终端输出 Hello World
 
+![HelloWorld](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/NodeJS/HelloWorld.gif)

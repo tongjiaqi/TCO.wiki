@@ -29,6 +29,7 @@ helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
 
 ![HelloWorld](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/NodeJS/HelloWorld.gif)
 
+***
 
 ## 搭建 NodeJS Web 应用模块分析
 
@@ -44,6 +45,7 @@ helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
 
 * 最后便是业务功能的处理了
 
+***
 
 ## 构建模块
 

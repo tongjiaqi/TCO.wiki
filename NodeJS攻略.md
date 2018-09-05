@@ -70,3 +70,45 @@ Node 执行
    node server.js
 ```
 
+搞定！server.js 文件中便有了一个非常基础的HTTP服务器代码。
+
+打开浏览器访问 http://localhost:8888/ ，你会看到一个写着 Hello World 的网页。
+
+通常我们用 index.js 主文件去调用应用的其他模块（比如 server.js 中的HTTP服务器模块）来引导和启动应用。
+
+如何将server.js变成一个真正的Node.js模块，使它可以被 index.js 主文件使用呢？
+
+也许你已经注意到，我们已经在代码中使用了模块了。像这样：
+
+```javascript
+var http = require("http");
+
+...
+
+http.createServer(...);
+```
+
+Node.js中自带了一个叫做“http”的模块，我们在我们的代码中请求它并把返回值赋给一个本地变量。
+
+这把我们的本地变量变成了一个拥有所有 http 模块所提供的公共方法的对象。
+
+* 我们把服务器脚本放到一个叫做 start 的函数里，然后我们会导出这个函数。
+
+```javascript
+var http = require("http");
+
+function start() {
+  function onRequest(request, response) {
+    console.log("Request received.");
+    response.writeHead(200, {"Content-Type": "text/plain"});
+    response.write("Hello World");
+    response.end();
+  }
+
+  http.createServer(onRequest).listen(8888);
+  console.log("Server has started.");
+}
+
+exports.start = start;
+```
+

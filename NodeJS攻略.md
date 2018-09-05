@@ -30,9 +30,7 @@ helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
 ![HelloWorld](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/NodeJS/HelloWorld.gif)
 
 
-## 搭建 NodeJS Web 应用
-
-### 模块分析
+## 搭建 NodeJS Web 应用模块分析
 
 * 我们需要提供Web页面，因此需要一个HTTP服务器
 
@@ -46,9 +44,10 @@ helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
 
 * 最后便是业务功能的处理了
 
-### 构建模块
 
-## 服务器模块
+## 构建模块
+
+### 服务器模块
 
 　　初学者注意！网上教程多半都是业务层跟服务层混放一起，如果写项目是万万不可取的
 

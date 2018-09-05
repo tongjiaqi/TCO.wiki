@@ -54,3 +54,19 @@ helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
 
 　　铭记！保持代码可读性、代码分离，初学者最好搭建一个简易的MVC框架，避免后面学习时遇到瓶颈，不要只光顾眼前实现模块。
 
+根目录下创建文件：server.js
+
+```javascript
+var http = require("http");
+http.createServer(function(request, response) {
+  response.writeHead(200, {"Content-Type": "text/plain"});
+  response.write("Hello World");
+  response.end();
+}).listen(8888);
+```
+
+Node 执行
+```cmd
+   node server.js
+```
+

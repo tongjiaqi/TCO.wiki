@@ -112,3 +112,17 @@ function start() {
 exports.start = start;
 ```
 
+根目录下创建文件：index.js
+
+```javascript
+var server = require("./server");
+server.start();
+```
+
+正如你所看到的，我们可以像使用任何其他的内置模块一样使用server模块，请求这个文件并把它指向一个变量，其中已导出的函数就可以被我们使用了。
+
+Node 执行
+```cmd
+   node index.js
+```
+

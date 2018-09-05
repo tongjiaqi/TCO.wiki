@@ -24,20 +24,11 @@ helloworld.js
 
 正常的话，就会在终端输出 Hello World
 
-
 helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
 
 ![HelloWorld](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/NodeJS/HelloWorld.gif)
 
 ***
-
-## 建议
-
-　　初学者注意！网上教程多半都是业务层跟服务层混放一起，如果写项目是万万不可取的
-
-　　铭记！保持代码可读性、代码分离，初学者最好搭建一个简易的MVC框架，避免后面学习时遇到瓶颈，不要只光顾眼前实现模块。
-
-　　不要觉得MVC烦，创建一系列的约束为了让大家有迹可循，避免纷争。其实不仅仅是团队，哪怕是个人开发也很有帮助，不用总纠结代码如何组织，如何组装。
 
 ## 搭建 NodeJS Web 应用模块分析
 
@@ -55,18 +46,5 @@ helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
 
 ***
 
-## 搭建简易的MVC架构
 
-MVC：
-
-　　M(Model数据)、V(View表现)、C(Controller逻辑)
-
-过程：
-
-　　1. 请求抵达服务端
-　　1. 
-　　1. 
-　　1. 
-　　1. 
-　　1. 
 

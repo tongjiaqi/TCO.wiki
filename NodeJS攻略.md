@@ -323,3 +323,20 @@ exports.route = route;
 ```
 
 通过以上代码，我们首先检查给定的路径对应的请求处理程序是否存在，如果存在的话直接调用相应的函数。我们可以用从关联数组中获取元素一样的方式从传递的对象中获取请求处理函数，因此就有了简洁流畅的形如handle[pathname]();的表达式，这个感觉就像在前方中提到的那样：“嗨，请帮我处理了这个路径”。
+
+有了这些，我们就把服务器、路由和请求处理程序在一起了。现在我们启动应用程序并在浏览器中访问http://localhost:8888/start，以下日志可以说明系统调用了正确的请求处理程序：
+
+```javascript
+Server has started.
+Request for /start received.
+About to route a request for /start
+Request handler 'start' was called.
+```
+
+如果我们运行重构后的应用，一切都会工作的很好：
+
+请求http://localhost:8888/start,浏览器会输出“Hello Start”，
+
+请求http://localhost:8888/upload会输出“Hello Upload”,
+
+而请求http://localhost:8888/foo 会输出“404 Not found”。

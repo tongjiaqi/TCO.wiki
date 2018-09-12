@@ -1,6 +1,4 @@
-# Experimental Project Training
-
-## Welcome
+# Welcome
 
 课程简介：[Training-Course-Outline](https://github.com/tongjiaqi/)
 

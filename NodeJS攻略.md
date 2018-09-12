@@ -46,5 +46,24 @@ helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
 
 ***
 
+## 快速创建 NodeJS Web 应用
+
+### 准备工作
+
+环境：NodeJS
+
+框架：express
+
+工具类：[Express Generator](http://www.expressjs.com.cn/starter/generator.html)
+
+通过一个基于express框架的应用生成器工具类(Express Generator)可以快速创建一个应用的骨架。
+
+安装：`npm install express-generator -g`
+
+说明：`express -h`  列出所有可用的命令行选项
+
+搭建：进入项目文件后打开命令行工具输入 `express --view=pug`
+
+运行：`npm start`
 
 

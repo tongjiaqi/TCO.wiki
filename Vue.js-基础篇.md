@@ -531,9 +531,14 @@ var app = new Vue({
       console.log(this.message);  //Welcome Vue      =>  已被初始化
     },
     mounted: function () {
-      console.log(this.$el);      //已被初始化，内容为： [object HTMLDivElement]，即页面元素
-      console.log(this.$data);    //[object Object]  =>  已被初始化
-      console.log(this.message);  //Welcome Vue      =>  已被初始化
+      // !! 注意 mounted 有缺陷，
+      // 不保证实例已插入文档，如果你希望等到整个视图都渲染完毕；
+      // 需要在该函数体包含 $nextTick 即可保证实例已完全插入。
+      this.$nextTick(function () {
+          console.log(this.$el);      //已被初始化，内容为： [object HTMLDivElement]，即页面元素
+          console.log(this.$data);    //[object Object]  =>  已被初始化
+          console.log(this.message);  //Welcome Vue      =>  已被初始化
+      })
     },
 });
 ```

@@ -118,6 +118,7 @@ module.exports = {
 
 　　输出模块（多文件）
 
+```javascript
 module.exports = {
   entry: {
     main: './src/index.js',
@@ -128,6 +129,7 @@ module.exports = {
     filename: '[name].js'
   }
 }
+```
 
 说明：
 

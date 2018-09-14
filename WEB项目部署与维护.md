@@ -15,61 +15,51 @@
 
 用途：
 
-**1. 一个是作为打包器的存在**
+1. 一个是作为打包器的存在
 
 　　ts、sass等文件转译，代码压缩，自动补充兼容浏览器前缀等
 
-**2. 一个是作为服务器的存在**
+2. 一个是作为服务器的存在
 
 　　实际开发中，需要手机或其它设备如ipad即时访问该服务器
 
-鸡肋：webpack4的0配置
-
-　　所谓0配置，就是安装好局部的webpack后，使用命令即可打包。
-
-　　webpack功能强大，有很多独特的功能，但其中一个难点是配置文件。
-
-　　webpack团队改变了这一现状：webpack 4默认不需要配置文件！也就是`webpack.config.js`
-
-　　但对于开发项目来说，没有内置必备依赖，并且名字都是定义好的，只能说是鸡肋。
-
-　　不过，出发点是好的，webpack也马上来临V5版本，希望得到改进吧。
+鸡肋：webpackV4中的0配置概念，只适用于练习，对于开发项目来说缺少必要的内置依赖。
 
 ### 创建项目流程
 
-**1. 新建项目文件**
+**1. 首先创建项目目录，并通过以下的脚本命令来建立初始化文件**
 
-**2. 快速构建 `package.json` 文件**
+```cmd
 
-　　`npm init -y`
+  //进入你的项目目录
+  cd webpackDemo
 
-**3. 局部安装webpack4**
+  //初始化Npm,并快速构建package.json文件
+  npm init -y
 
-　　`npm i webpack webpack-cli --save-dev`
+  //安装webpack，-D 同等于 --save-dev
+  npm i webpack webpack-cli -D
 
-**4. 配置mode指定环境(webpack4重大突破)**
+  //创建src目录、并在src目录下新建index.js文件
+  mkdir src && cd src && cd.>index.js
+```
+
+**2. 修改生成的package.json文件，配置mode指定环境(V4重大突破)**
+
+> webpack一直以来最饱受诟病的就是其配置门槛极高，配置内容复杂而繁琐，容易让人从入门到放弃，而它的后起之秀如rollup，parcel等均在配置流程上做了极大的优化，做到开箱即用，webpack在V4中应该也从中借鉴了不少经验来提升自身的配置效率。
 
 　　修改 `package.json` 文件的 `scripts` 字段
 
 ```json
 "scripts": {
-  "dev": "webpack --mode development",
+  "dev": "webpack --mode development", 
   "build": "webpack --mode production"
 }
 ```
-
     development：将侧重于功能调试和优化开发体验，简称开发环境
     production ：将侧重于模块体积优化和线上部署，简称生产环境/发布环境
 
-**5. 创建文件并以环境运行**
-
-　　根目录新建：src/index.js （必须手建，而dist目录及main.js会自动生成）
-
-　　并增加内容：`console.log("这是入口文件")`
-
-　　终端执行：`npm run build`  /  `npm run dev`
-
-**6. 配置webpack4参数**
+**3. 配置webpack4参数**
 
 　　修改 `package.json` 文件的 `scripts` 字段
 
@@ -87,7 +77,7 @@
 
     --display-reasons：会把打包的原因列出来
 
-**7. 安装常用依赖**
+**4. 安装常用依赖**
 
 　　依赖列表
 
@@ -109,7 +99,7 @@
 
 * 安装多个依赖，每个依赖用空格隔开即可
 
-**8. 创建 `webpack.config.js`**
+**5. 创建 `webpack.config.js`**
 
 　　想要依赖生效，只是安装是没有效果的，我们需要启用依赖并加以配置。
 
@@ -153,6 +143,7 @@ module.exports = {
 * entry：文件入口
 
 * output：文件输出，指定输出路径path、输出文件名filename
+
 
 <h2 id="svn">SVN</h2>
 

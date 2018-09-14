@@ -80,7 +80,9 @@ production模式下，将侧重于模块体积优化和线上部署，包含如�
 
 　　依赖列表
 
-    css-loader、style-loader：绑定关系缺一不可，使webpack可以处理css文件
+    (必装) css-loader、style-loader：绑定关系缺一不可，使webpack可以处理css文件
+
+    (必装) html-webpack-plugin：绑定关系缺一不可，使webpack可以处理html文件
 
     postcss-loader、autoprefixer：绑定关系缺一不可，使CSS自动添加浏览器前缀，用于兼容
 
@@ -88,7 +90,7 @@ production模式下，将侧重于模块体积优化和线上部署，包含如�
 
 　　安装依赖语法
 
-    `npm install css-loader style-loader -D`
+    `npm install css-loader style-loader html-webpack-plugin -D`
 
 * 使用npm用install安装css-loader等依赖，并安装到--save-dev中
 
@@ -97,6 +99,45 @@ production模式下，将侧重于模块体积优化和线上部署，包含如�
 **8. 创建 `webpack.config.js`**
 
 　　想要依赖生效，只是安装是没有效果的，我们需要启用依赖并加以配置。
+
+　　再配置之前，我们先来了解下 `webpack.config.js`
+
+　　根目录下新建：`webpack.config.js`
+
+　　输出模块（单文件）
+
+```javascript
+module.exports = {
+    entry: __dirname + "/src/index.js",
+    output: {
+        path: __dirname + "/dist",
+        filename: "bundle.js"
+    }
+};
+```
+
+　　输出模块（多文件）
+
+module.exports = {
+  entry: {
+    main: './src/index.js',
+    login: './src/login.js'
+  },
+  output: {
+    path: __dirname + "/dist",
+    filename: '[name].js'
+  }
+}
+
+说明：
+
+* module.exports：输出模块。
+
+*  __dirname是nodejs的一个全局变量，它指向当前执行脚本所在的目录。
+
+* entry：文件入口
+
+* output：文件输出，指定输出路径path、输出文件名filename
 
 <h2 id="svn">SVN</h2>
 

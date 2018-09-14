@@ -76,6 +76,26 @@ production模式下，将侧重于模块体积优化和线上部署，包含如�
 
     --display-reasons：会把打包的原因列出来
 
+**7. 安装常用依赖**
+
+　　依赖列表
+
+    css-loader、style-loader：绑定关系缺一不可，使webpack可以处理css文件
+
+    postcss-loader、autoprefixer：绑定关系缺一不可，使CSS自动添加浏览器前缀，用于兼容
+
+    babel-loader、babel-core、babel-preset-env：绑定关系缺一不可，转译es6语法，用于兼容
+
+　　安装依赖语法
+
+    `npm install css-loader style-loader -D`
+
+* 使用npm用install安装css-loader等依赖，并安装到--save-dev中
+
+* 安装多个依赖，每个依赖用空格隔开即可
+
+**8. 创建 `webpack.config.js`**
+
 <h2 id="svn">SVN</h2>
 
 ### SVN 客户端

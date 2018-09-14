@@ -13,6 +13,16 @@
 
 说明：具体更新说明可见[webpack4更新日志](https://github.com/webpack/webpack/releases/tag/v4.0.0)
 
+用途：
+
+**1. 一个是作为打包器的存在**
+
+　　ts、sass等文件转译，代码压缩，自动补充兼容浏览器前缀等
+
+**2. 一个是作为服务器的存在**
+
+　　实际开发中，需要手机或其它设备如ipad即时访问该服务器
+
 鸡肋：webpack4的0配置
 
 　　所谓0配置，就是安装好局部的webpack后，使用命令即可打包。
@@ -24,16 +34,6 @@
 　　但对于开发项目来说，没有内置必备依赖，并且名字都是定义好的，只能说是鸡肋。
 
 　　不过，出发点是好的，webpack也马上来临V5版本，希望得到改进吧。
-
-用途：
-
-**1. 一个是作为打包器的存在**
-
-　　ts、sass等文件转译，代码压缩，自动补充兼容浏览器前缀等
-
-**2. 一个是作为服务器的存在**
-
-　　实际开发中，需要手机或其它设备如ipad即时访问该服务器
 
 ### 创建项目流程
 
@@ -91,11 +91,11 @@
 
 　　依赖列表
 
-    (必装) css-loader、style-loader：绑定关系缺一不可，使webpack可以处理css文件
+    css-loader、style-loader：绑定关系缺一不可，使webpack可以处理css文件
 
-    (必装) html-webpack-plugin：绑定关系缺一不可，使webpack可以处理html文件
+    html-webpack-plugin：绑定关系缺一不可，使webpack可以处理html文件
 
-    (选装) webpack-dev-server：
+    webpack-dev-server：用于搭建服务器
 
     postcss-loader、autoprefixer：绑定关系缺一不可，使CSS自动添加浏览器前缀，用于兼容
 

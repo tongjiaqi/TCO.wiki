@@ -123,11 +123,17 @@ module.exports = {
 
 　　依赖列表
 
-    css-loader、style-loader：绑定关系缺一不可，使webpack可以处理css文件
+    css-loader、style-loader：绑定关系缺一不可，让webpack能够识别css
 
-    html-webpack-plugin：使webpack可以处理html文件
+    extract-text-webpack-plugin：让webpack能够打包css
+
+    html-webpack-plugin：让webpack能够打包html
 
     webpack-dev-server：用于搭建服务器
+
+    file-loader：解决css等文件中引入图片路径的问题
+
+    url-loader：当图片较小的时候会把图片BASE64编码，大于limit参数的时候还是使用file-loader进行拷贝
 
     postcss-loader、autoprefixer：绑定关系缺一不可，使CSS自动添加浏览器前缀，用于兼容
 
@@ -182,6 +188,75 @@ module.exports = {
 * entry：文件入口
 
 * output：文件输出，指定输出路径path、输出文件名filename
+
+
+补充结构
+
+```javascript
+
+const path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin') // html依赖
+const ExtractTextWebapckPlugin = require('extract-text-webpack-plugin') //CSS依赖
+const webpack = require('webpack')
+
+module.exports = {
+    entry: {
+        index: path.resolve(__dirname, 'src', 'index.js'),
+        login: path.resolve(__dirname, 'src', 'login.js'),
+        vendor:'lodash' // 多个页面所需的公共库文件，防止重复打包带入
+    },
+    output:{
+        publicPath: '/',  //这里要放的是静态资源CDN的地址
+        path: path.resolve(__dirname,'dist'),
+        filename:'[name].[hash].js'
+    },
+    module: {
+        rules:[
+            {
+                test: /\.css$/,
+                use: ExtractTextWebapckPlugin.extract({
+                    fallback: 'style-loader',
+                    use: ['css-loader', 'postcss-loader']
+                }),
+                include: path.join(__dirname, 'src'), //限制范围，提高打包速度
+                exclude: /node_modules/
+            },
+            {
+                test: /\.jsx?$/,
+                use: {
+                    loader: 'babel-loader',
+                    query: { //同时可以把babel配置写到根目录下的.babelrc中
+                      presets: ['env', 'stage-0'] // env转换es6 stage-0转es7
+                    }
+                }
+            },
+            {
+                test: /\.(png|jpg|jpeg|gif|svg)/,
+                use: {
+                  loader: 'url-loader',
+                  options: {
+                    outputPath: 'images/', // 图片输出的路径
+                    limit: 1 * 1024
+                  }
+                }
+            }
+        ]
+    },
+    plugins: [
+        
+    ],
+    devServer: {
+        contentBase: path.join(__dirname, "dist"), //静态文件根目录
+        port: 3824, // 端口
+        host: 'localhost',
+        overlay: true,
+        compress: false // 服务器返回浏览器的时候是否启动gzip压缩
+    }
+}
+
+```
+
+
 
 
 <h2 id="svn">SVN</h2>

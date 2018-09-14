@@ -25,8 +25,16 @@
 
 　　`npm i webpack webpack-cli --save-dev`
 
-4. 配置Npm生产环境与开发环境
+4. 配置mode指定环境(webpack4重大突破)
 
+　　修改 `package.json` 文件的 `scripts` 字段
+
+```json
+"scripts": {
+  "dev": "webpack --mode development",
+  "build": "webpack --mode production"
+}
+```
 
 
 

@@ -125,7 +125,7 @@ module.exports = {
 
     css-loader、style-loader：绑定关系缺一不可，使webpack可以处理css文件
 
-    html-webpack-plugin：绑定关系缺一不可，使webpack可以处理html文件
+    html-webpack-plugin：使webpack可以处理html文件
 
     webpack-dev-server：用于搭建服务器
 
@@ -147,7 +147,9 @@ module.exports = {
 
 　　根目录下新建：`webpack.config.js`
 
-　　输出模块（单文件）
+　　完成输出模块小Demo
+
+　　输出单文件
 
 ```javascript
 module.exports = {
@@ -158,7 +160,7 @@ module.exports = {
     }
 };
 ```
-　　输出模块（多文件）
+　　输出多文件
 
 ```javascript
 module.exports = {
@@ -174,8 +176,6 @@ module.exports = {
 ```
 
 说明：
-
-* module.exports：输出模块。
 
 *  __dirname是nodejs的一个全局变量，它指向当前执行脚本所在的目录。
 

@@ -25,9 +25,9 @@
 
 鸡肋：webpackV4中的0配置概念，只适用于练习，对于开发项目来说缺少必要的内置依赖。
 
-### 创建项目流程
+<h3 id="wp1">使用webpack4简易打包</h3>
 
-**1. 首先创建项目目录，并通过以下的脚本命令来建立初始化文件**
+**1. 创建项目目录，并通过以下的脚本命令来建立初始化文件**
 
 ```cmd
 
@@ -44,11 +44,11 @@
   mkdir src && cd src && cd.>index.js
 ```
 
-**2. 修改生成的package.json文件，配置mode指定环境(V4重大突破)**
+**2. 配置mode指定环境(V4重大突破)**
 
 > webpack一直以来最饱受诟病的就是其配置门槛极高，配置内容复杂而繁琐，容易让人从入门到放弃，而它的后起之秀如rollup，parcel等均在配置流程上做了极大的优化，做到开箱即用，webpack在V4中应该也从中借鉴了不少经验来提升自身的配置效率。
 
-　　修改 `package.json` 文件的 `scripts` 字段
+修改生成的 `package.json` 文件的 `scripts` 字段
 
 ```json
 "scripts": {
@@ -59,9 +59,11 @@
     development：将侧重于功能调试和优化开发体验，简称开发环境
     production ：将侧重于模块体积优化和线上部署，简称生产环境/发布环境
 
-**3. 配置webpack4参数**
+　　执行打包，终端输入：`npm run dev` 或 `npm run build`
 
-　　修改 `package.json` 文件的 `scripts` 字段
+**3. 补充webpack参数**
+
+修改 `package.json` 文件的 `scripts` 字段
 
 ```json
 "scripts": {
@@ -69,6 +71,9 @@
   "build": "webpack --mode production --progerss --display-modules"
 }
 ```
+
+webpack 指令列表
+
     --watch：监控文件变化，一旦文件有变化，就重新构建。但默认情况下，watch 选项是禁用的
 
     --progerss：会出现打包过程，有百分比进度条
@@ -77,7 +82,44 @@
 
     --display-reasons：会把打包的原因列出来
 
-**4. 安装常用依赖**
+
+### 项目工程构建流程
+
+前提：必看[《使用webpack4简易打包》](#wp1)
+
+核心：`webpack.config.js`
+
+`webpack.config.js` 配置项简介
+
+* module.exports：输出模块
+
+* entry：入口文件配置，Webpack 执行构建的第一步将从 Entry 开始，完成整个工程的打包。
+
+* output：输出结果，在Webpack经过一系列处理并得出最终想要的代码后输出结果，配置项用于指定输出文件夹，默认是./dist。
+
+* module：模块，在Webpack里一切皆模块，Webpack会从配置的Entry开始递归找出所有依赖的模块，最常用的是rules配置项，功能是匹配对应的后缀，从而针对代码文件完成格式转换和压缩合并等指定的操作。
+
+* Loader：模块转换器，用于把模块原内容按照需求转换成新内容，这个是配合Module模块中的rules中的配置项来使用。
+
+* plugins：扩展插件，在Webpack构建流程中的特定时机注入扩展逻辑来改变构建结果或做你想要的事情。(插件API)
+
+* devServer：用于配置开发过程中使用的本机服务器配置，属于webpack-dev-server这个插件的配置项。
+
+简单看下结构
+
+```javascript
+module.exports = {
+    entry: {},
+    output:{},
+    module:{},
+    plugins:[],
+    devServer:{}
+}
+```
+
+**1. 项目依赖**
+
+　　本身webpack只能打包JS文件，要想让webpack处理更多的文件或者某些拓展功能，必须要有相对应的依赖。
 
 　　依赖列表
 
@@ -99,11 +141,9 @@
 
 * 安装多个依赖，每个依赖用空格隔开即可
 
-**5. 创建 `webpack.config.js`**
+**2. 创建 `webpack.config.js`**
 
 　　想要依赖生效，只是安装是没有效果的，我们需要启用依赖并加以配置。
-
-　　再配置之前，我们先来了解下 `webpack.config.js`
 
 　　根目录下新建：`webpack.config.js`
 
@@ -118,7 +158,6 @@ module.exports = {
     }
 };
 ```
-
 　　输出模块（多文件）
 
 ```javascript

@@ -45,30 +45,18 @@ development模式下，将侧重于功能调试和优化开发体验，包含如
 production模式下，将侧重于模块体积优化和线上部署，包含如下内容：
 
 * 开启所有的优化代码
-* 更小的bundle大小
+* 更小的bundle
 * 去除掉只在开发阶段运行的代码
 * Scope hoisting和Tree-shaking
-* 自动启用uglifyjs对代码进行压缩
-
+* 自动启用uglifyJS对代码进行压缩
 
 **5. 创建文件并以环境运行**
 
-　　根目录新建：src/index.js
+　　根目录新建：src/index.js （必须手建，而dist目录及main.js会自动生成）
 
 　　并增加内容：`console.log("这是入口文件")`
 
 　　终端执行：`npm run build`  /  `npm run dev`
-
-　　
-
-
-
-
-
-
-
-
-
 
 <h2 id="svn">SVN</h2>
 

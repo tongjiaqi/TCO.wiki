@@ -13,19 +13,19 @@
 
 说明：具体更新说明可见[webpack4更新日志](https://github.com/webpack/webpack/releases/tag/v4.0.0)
 
-创建项目流程
+### 创建项目流程
 
-1. 新建项目文件
+**1. 新建项目文件**
 
-2. 快速构建 `package.json` 文件
+**2. 快速构建 `package.json` 文件**
 
 　　`npm init -y`
 
-3. 局部安装webpack4
+**3. 局部安装webpack4**
 
 　　`npm i webpack webpack-cli --save-dev`
 
-4. 配置mode指定环境(webpack4重大突破)
+**4. 配置mode指定环境(webpack4重大突破)**
 
 　　修改 `package.json` 文件的 `scripts` 字段
 
@@ -36,7 +36,30 @@
 }
 ```
 
+development模式下，将侧重于功能调试和优化开发体验，包含如下内容：
 
+* 浏览器调试工具
+* 开发阶段的详细错误日志和提示
+* 快速和优化的增量构建机制
+
+production模式下，将侧重于模块体积优化和线上部署，包含如下内容：
+
+* 开启所有的优化代码
+* 更小的bundle大小
+* 去除掉只在开发阶段运行的代码
+* Scope hoisting和Tree-shaking
+* 自动启用uglifyjs对代码进行压缩
+
+
+**5. 创建文件并以环境运行**
+
+　　根目录新建：src/index.js
+
+　　并增加内容：`console.log("这是入口文件")`
+
+　　终端执行：`npm run build`  /  `npm run dev`
+
+　　
 
 
 

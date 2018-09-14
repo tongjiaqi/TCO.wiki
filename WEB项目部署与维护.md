@@ -58,6 +58,24 @@ production模式下，将侧重于模块体积优化和线上部署，包含如�
 
 　　终端执行：`npm run build`  /  `npm run dev`
 
+**6. 配置webpack4参数**
+
+　　修改 `package.json` 文件的 `scripts` 字段
+
+```json
+"scripts": {
+  "dev": "webpack --mode development --watch --progerss --display-modules --display-reasons",
+  "build": "webpack --mode production --progerss --display-modules"
+}
+```
+    --watch：监控文件变化，一旦文件有变化，就重新构建。但默认情况下，watch 选项是禁用的
+
+    --progerss：会出现打包过程，有百分比进度条
+
+    --display-modules：会把所有打包的模块列出来
+
+    --display-reasons：会把打包的原因列出来
+
 <h2 id="svn">SVN</h2>
 
 ### SVN 客户端

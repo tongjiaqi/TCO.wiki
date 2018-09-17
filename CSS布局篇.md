@@ -120,6 +120,8 @@
 
 2. 多行文字居中
 
+2.1 兼容写法
+
 ```css
 .box{
 	display: table; 
@@ -140,18 +142,18 @@
 <div class="box">
     <div class="inner">
       <p>
-        <span>前端开发博客，专注前端开发和web教程</span>
+        <span>Training-Course-Outline 前端实训大纲</span>
         <br/>
-        <span>前端开发博客，专注前端开发和web教程</span>
+        <span>佟佳奇</span>
       </p>
       <p>
-        <span>5年的老博客，一直致力于WEB开发</span>
+        <span>https://github.com/tongjiaqi/Training-Course-Outline/</span>
       </p>
     </div>
 </div>
 ```
 
-第二种方法：增加一个空白标签
+2.2 增加一个空白标签
 
 ```css
 .box {
@@ -176,13 +178,81 @@
 ```html
 <div class="box">
     <p>
-      <span>前端开发博客，专注前端开发和web教程</span>
+      <span>Training-Course-Outline 前端实训大纲</span>
       <br/>
-      <span>前端开发博客，专注前端开发和web教程</span>
+      <span>https://github.com/tongjiaqi/Training-Course-Outline/</span>
     </p>
     <i class="visible"></i>
 </div>
 ```
+3. 大小不固定，图片的垂直居中
+
+
+3.1 文字大小控制居中 和 display:inline-block
+
+  font-size就是你图片中最大的高度值，基于最大高度值来垂直居中
+
+```css
+a {
+  display:inline-block; 
+  width:1.2em; 
+  font-size:128px; 
+  text-align:center; 
+  vertical-align:middle;
+}
+img {
+  vertical-align:middle; 
+  padding:2px; 
+  border:1px solid #beceeb;
+}
+```
+```html
+<div>
+    <a>
+        <img src="https://timgsa.baidu.com/timg?image&quality=80&size=b9999_10000&sec=1537176188482&di=883859ffe942a8d2ded8324b836f258e&imgtype=0&src=http%3A%2F%2Fwww.cssxt.com%2Fuploadfile%2F2017%2F0728%2F20170728095453939.jpg" />
+    </a>
+    <a>
+        <img src="https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/WeChat/%E5%89%8D%E5%BE%80%E6%B3%A8%E5%86%8C.png" />
+    </a>
+</div>
+```
+
+3.2 使用空白图片实现垂直对齐
+
+```css
+li {
+    height:128px;
+    width:150px; 
+    padding:13px 0; 
+    float:left; 
+    margin-right:10px;
+    border:1px solid #beceeb; 
+    text-align:center; 
+    font-size:0;
+}
+li img {
+    height:100%; 
+    width:1px; 
+    vertical-align:middle;
+}
+li .transparent {
+    vertical-align:middle;
+}
+```
+
+```html
+<ul>
+    <li>
+        <img src="https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/WeChat/%E5%89%8D%E5%BE%80%E6%B3%A8%E5%86%8C.png" />
+        <img class="transparent" src="../image/transparent.gif" />
+    </li>
+    <li>
+        <img src="https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/WeChat/%E5%89%8D%E5%BE%80%E6%B3%A8%E5%86%8C.png" />
+        <img class="transparent" src="../image/transparent.gif" />
+    </li>
+</ul>
+```
+
 
 
 end...

@@ -9,3 +9,10 @@
    《 javascript设计模式 》 张容铭 著
 
    《 javascript核心技术开发解密 》 阳波 著
+
+推荐书籍：
+
+   《 高性能JavaScript 》 NicholasC.Zakas 著
+
+   《 你不知道的JavaScript 》(上、中、下卷) Kyle Simpson 著
+

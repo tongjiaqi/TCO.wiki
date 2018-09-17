@@ -212,7 +212,7 @@ img {
         <img src="https://timgsa.baidu.com/timg?image&quality=80&size=b9999_10000&sec=1537176188482&di=883859ffe942a8d2ded8324b836f258e&imgtype=0&src=http%3A%2F%2Fwww.cssxt.com%2Fuploadfile%2F2017%2F0728%2F20170728095453939.jpg" />
     </a>
     <a>
-        <img src="https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/WeChat/%E5%89%8D%E5%BE%80%E6%B3%A8%E5%86%8C.png" />
+        <img src="https://timgsa.baidu.com/timg?image&quality=80&size=b9999_10000&sec=1537176200710&di=6647f50b8249e3a5127c318fe719460f&imgtype=0&src=http%3A%2F%2Fimg.houxue.com%2Fnewsimg%2Fweb%2F18.jpg" />
     </a>
 </div>
 ```
@@ -243,11 +243,11 @@ li .transparent {
 ```html
 <ul>
     <li>
-        <img src="https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/WeChat/%E5%89%8D%E5%BE%80%E6%B3%A8%E5%86%8C.png" />
+        <img src="https://timgsa.baidu.com/timg?image&quality=80&size=b9999_10000&sec=1537176200710&di=6647f50b8249e3a5127c318fe719460f&imgtype=0&src=http%3A%2F%2Fimg.houxue.com%2Fnewsimg%2Fweb%2F18.jpg" />
         <img class="transparent" src="../image/transparent.gif" />
     </li>
     <li>
-        <img src="https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/WeChat/%E5%89%8D%E5%BE%80%E6%B3%A8%E5%86%8C.png" />
+        <img src="https://timgsa.baidu.com/timg?image&quality=80&size=b9999_10000&sec=1537176200710&di=6647f50b8249e3a5127c318fe719460f&imgtype=0&src=http%3A%2F%2Fimg.houxue.com%2Fnewsimg%2Fweb%2F18.jpg" />
         <img class="transparent" src="../image/transparent.gif" />
     </li>
 </ul>

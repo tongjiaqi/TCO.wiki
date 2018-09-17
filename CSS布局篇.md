@@ -118,8 +118,71 @@
   }
 ```
 
+2. 多行文字居中
 
+```css
+.box{
+	display: table; 
+	height: 300px; 
+	border:1px solid #ff0000; 
+	width:400px; 
+	margin:0 auto; 
+}
+.inner{
+	display: table-cell; 
+	vertical-align:middle;
+	width:100%; 
+	text-align:center;
+}
+```
 
+```html
+<div class="box">
+    <div class="inner">
+      <p>
+        <span>前端开发博客，专注前端开发和web教程</span>
+        <br/>
+        <span>前端开发博客，专注前端开发和web教程</span>
+      </p>
+      <p>
+        <span>5年的老博客，一直致力于WEB开发</span>
+      </p>
+    </div>
+</div>
+```
+
+第二种方法：增加一个空白标签
+
+```css
+.box {
+	height:300px; 
+	border: 1px solid #f00; 
+	width: 400px;
+	margin: 0 auto; 
+	text-align: center;
+}
+.box p {
+	vertical-align: middle;
+	display: inline-block;
+}
+.visible{
+	height: 100%; 
+	vertical-align: middle;
+	width: 0; 
+	display: inline-block;
+}
+```
+
+```html
+<div class="box">
+    <p>
+      <span>前端开发博客，专注前端开发和web教程</span>
+      <br/>
+      <span>前端开发博客，专注前端开发和web教程</span>
+    </p>
+    <i class="visible"></i>
+</div>
+```
 
 
 end...

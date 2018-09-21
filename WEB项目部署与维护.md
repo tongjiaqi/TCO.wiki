@@ -285,7 +285,7 @@ module.exports = {
 
 搭建博客
 
-1. 创建一个新的项目(前提拥有github账户，[去注册]())
+1. 创建一个新的项目(前提拥有github账户，[去注册](https://github.com/))
 
 　　登陆Github账户，[创建项目](https://github.com/new)
 

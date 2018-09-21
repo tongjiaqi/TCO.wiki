@@ -274,7 +274,6 @@ module.exports = {
 
 [官网下载](https://www.visualsvn.com/server/download/)
 
-
 ***
 
 <h2 id="github">Github</h2>
@@ -292,6 +291,8 @@ module.exports = {
 　　创建博客Repository name格式必须为`<username>.github.io`，其中`<username>`替换成你的github账户名
 
 　　例如：tongjiaqi.github.io
+
+![githubIO.png](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/web/githubIO.png)
 
 　　接下来的操作与正常创建项目一样，简单描述(Description)比如"佟佳奇的博客"，然后直接点`Create repository`按钮即可。
 

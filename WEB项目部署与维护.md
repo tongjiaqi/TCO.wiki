@@ -6,6 +6,9 @@
 + [SVN](#svn)
     * 客户端
     * 服务端
++ [Github](#github)
+    * 项目部署(创建、上传、修改、删除)
+    * 搭建博客
 
 <h2 id="webpack">webpack4</h2>
 
@@ -270,3 +273,28 @@ module.exports = {
 ### SVN 服务端
 
 [官网下载](https://www.visualsvn.com/server/download/)
+
+
+***
+
+<h2 id="github">Github</h2>
+
+项目部署
+
+　　安装客户端：[官网下载](https://desktop.github.com/)
+
+搭建博客
+
+1. 创建一个新的项目(前提拥有github账户，[去注册]())
+
+　　登陆Github账户，[创建项目](https://github.com/new)
+
+　　创建博客Repository name格式必须为`<username>.github.io`，其中`<username>`替换成你的github账户名
+
+　　例如：tongjiaqi.github.io
+
+　　接下来的操作与正常创建项目一样，简单描述(Description)比如"佟佳奇的博客"，然后直接点`Create repository`按钮即可。
+
+2. 上传主文件`index.html`
+
+　　克隆项目到本地，然后进入到本地项目中创建index.html，内容就是你想展示的页面，最后提交到github就可以了

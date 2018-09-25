@@ -17,9 +17,11 @@ Author：佟佳奇
     *   [Vue 路由搭建](#C2-1)
     *   [Vue 路由解析](#C2-2)
     *   [Vue 路由视图](#C2-3)
-*   [Swiper 实现轮播图](#C3)
-*   [Echarts 数据可视化](#C4)
-*   [Axios 网络请求](#C5)
+*   [Vue 组件](#C3)
+    *   [Vue 组件通讯]
+*   [Swiper 实现轮播图](#C4)
+*   [Echarts 数据可视化](#C5)
+*   [Axios 网络请求](#C6)
 * * *
 
 <h3 id="C1">Vue 工程构建 (搭脚手架)</h3>
@@ -246,9 +248,20 @@ export default new Router({
 
 <h3 id="C2-4">Vue 路由导航</h3>
 
+
 ***
 
-<h3 id="C3">swiper 实现轮播图</h3>
+<h3 id="C3">Vue 组件</h3>
+
+组件通讯：父传子
+
+组件通讯：子传父
+
+组件通讯：兄弟传(同级)
+
+***
+
+<h3 id="C4">swiper 实现轮播图</h3>
 
 依赖：`swiper `，输入命令 `npm install --save swiper `
 
@@ -308,7 +321,7 @@ export default {
 
 ***
 
-<h3 id="C4">Echarts 数据可视化</h3>
+<h3 id="C5">Echarts 数据可视化</h3>
 
 依赖：`Echarts`，输入命令 `npm install --save echarts`
 
@@ -356,7 +369,7 @@ export default {
 
 ***
 
-<h3 id="C5">Axios 网络请求</h3>
+<h3 id="C6">Axios 网络请求</h3>
 
 依赖：`axios`、`vue-axios`，输入命令 `npm install --save axios vue-axios`
 
@@ -405,9 +418,6 @@ this.axios.post('http://jsonplaceholder.typicode.com/users',params).then((respon
 });
 ```
 
-    
-
-
 封装：新建一个文件命名为api.js与main.js同级，并在main.js引入api.js。
 
 　　封装 1、在api中导入axios
@@ -424,7 +434,6 @@ this.axios.post('http://jsonplaceholder.typicode.com/users',params).then((respon
 　　封装 3、利用拦截器做预处理
 
 　　在普通用法中，then()处理响应，catch()处理错误，通过拦截器，可以提前判断，并返回二者之一。
-
 
 ```javascript
 // 请求时的拦截器
@@ -443,7 +452,7 @@ this.axios.interceptors.response.use(response => {
   return Promise.resolve(error.response)
 })
 ```
-    
+   
    **`return response` 返回对象**
 
     {
@@ -491,11 +500,9 @@ export default {
 
 > 这里的 data 为什么需要用qs.stringify(data)包一下, 主要是配合下面headers里的Content-Type, 转成表单提交, 让后端可以直接用 $_POST 拿到数据这样, 一个大概的封装就完成了
 
-
 　　封装 5、数据统一处理
 
 　　我们先处理来自网络或者服务器的错误, 定义一个checkStatus函数
-
 
 ```javascript
 function checkStatus(response) {
@@ -524,10 +531,7 @@ function checkStatus(response) {
     }
 ```
 
-    
-
 　　再来处理来自程序端的错误, 创建一个checkCode的函数
-
 
 ```javascript
 function checkCode(res) {

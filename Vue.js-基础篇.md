@@ -1,7 +1,5 @@
 # Vue.js 基础篇
 
-**Vue，是一个MVVM框架，一套构建用户界面的渐进式框架。**
-
 Author：佟佳奇
 
 编程环境：NodeJS、Git、Google Chrome
@@ -12,8 +10,9 @@ Author：佟佳奇
 
 <h2 id="menu">Content 目录</h2>
 
+*   [前言](#B)
 *   [Hello World](#B1)
-    *  结构分析
+    *  结构解析
 *   [内置指令](#B2)
     *  数据渲染
     *  条件渲染
@@ -30,11 +29,25 @@ Author：佟佳奇
     *  生命周期钩子
 * * *
 
+<h2 id="B">前言</h2>
+
+**敲黑板，记笔记**
+
+* Vue，是一个MVVM框架，一套构建用户界面的渐进式框架。
+
+* Vue.js 的目标是通过尽可能简单的 API 实现响应的数据绑定和组合的视图组件。 
+
+* 指令带有前缀 v-，以表示它们是 Vue.js 提供的特殊属性。
+
+引入框架：`<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>`
+
 <h2 id="B1">Hello World</h2>
 
-　　学习任何一种框架，实现一个Hello World应用，是最快了解该框架特性的途径。
+最终效果：
 
-　　执行以下代码，页面出现 Hello World!，表示你已经完成了Hello World的试炼。
+![helloworld](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/helloworld.png)
+
+完整代码：
 
 ```html
 <div id="app">
@@ -50,9 +63,10 @@ Author：佟佳奇
     })
 </script>
 ```
-　　看起来这跟渲染一个字符串模板非常类似，但是 Vue 在背后做了大量工作。
 
-#### 1. 我们先看元素，在`DIV`中包裹着 `{{ message }}` 是什么意思呢。
+结构解析：
+
+1. 我们先看元素，在`DIV`中包裹着 `{{ message }}` 是什么意思呢。
 
 　　使用双大括号（ Mustache 语法）`{{ }}`是最基本的文本插值方法，它会自动将我们双向绑定的数据实时显示出来。
 
@@ -82,7 +96,7 @@ Author：佟佳奇
 
 　　显示结果以此为：10、取消。
 
-　　**需要注意的是，Vue只支持单个表达式，不支持语句和流控制。**
+　　注意：Vue只支持单个表达式，不支持语句和流控制。
 
 ```html
 <!-- 错！这是语句，不是表达式 -->
@@ -91,9 +105,9 @@ Author：佟佳奇
   {{ if ? '确定' : '取消' }}
 ```
 
-#### 2. 我们看看脚本里做了什么事。
+2. 我们看看脚本里做了什么事。
 
-　　**一个 Vue 应用由一个通过 new Vue 创建的根 Vue 实例，以及可选的嵌套的、可复用的组件树组成。**
+**一个 Vue 应用由一个通过 new Vue 创建的根 Vue 实例，以及可选的嵌套的、可复用的组件树组成。**
 
 ```html
 var app = new Vue({
@@ -102,9 +116,6 @@ var app = new Vue({
 ```
 
 　　如上示例，便是通过[构造函数](http://www.baidu.com)`new Vue`创建的**根Vue实例**，而变量`app`就代表了这个Vue实例。当创建一个 Vue 实例时，你可以传入一个选项对象。接下来就要用到选项来创建你想要的行为。
-
-> 作为参考，你也可以在[API 文档](https://cn.vuejs.org/v2/api/#选项-DOM)中浏览完整的选项列表，包含数据、DOM、生命周期钩子、资源、组合等。
-
 
 ```html
 var app = new Vue({
@@ -115,18 +126,15 @@ var app = new Vue({
 })
 ```
 
-1. 首先在实例内必不可少的一个选项就是`el`。`el`绑定视图容器，多用于指定页面中已存在的DOM元素来挂载Vue实例，姑且理解为"作用域"。
+1. 首先在实例内必不可少的一个选项就是`el`。`el`绑定视图容器，多用于指定页面中已存在的DOM元素来挂载Vue实例，称为挂载点/作用域。
 
 　　我们可以通过 `app.$el` 来访问该元素：`console.log(app.$el)` 
 
-2. 另一个选项Data，作为Vue 实例的数据对象，姑且称为"元数据"。**对象必须是纯粹以键值对(key/value)组成的对象**。
+2. 另一个选项Data，作为Vue 实例的数据对象，姑且称为"元数据"。对象必须是纯粹以键值对(key/value)组成的对象。
 
 　　我们可以通过 `app.$data` 访问原始数据对象：`console.log(app.$el)`
 
 > Vue 实例也代理了 data 对象上所有的属性，因此访问 app.message 等价于访问 app.$data.message。
-
-> Vue 将会递归将 data 的属性转换为 getter/setter，从而让 data 的属性能够**响应数据变化**。
-
 
 [返回目录](#menu)
 
@@ -134,7 +142,7 @@ var app = new Vue({
 
 <h2 id="B2">内置指令</h2>
 
-　　概念：指令（Directives）是 vue 自定以 `v-` 开头的**自定义属性**，每个不同的属性都有各自不同的意义和功能。它绑定一个表达式，并就并将一些特性应用到DOM上，其主要职责就是当其表达式的值改变时，相应将某些行为应用到DOM上。
+> 指令（Directives）是 vue 自定以 `v-` 开头的**自定义属性**，每个不同的属性都有各自不同的意义和功能。它绑定一个表达式，并就并将一些特性应用到DOM上，其主要职责就是当其表达式的值改变时，相应将某些行为应用到DOM上。
 
 　　语法：v-指令名 = “表达式判断或者是业务模型中属性名或者事件名”
     
@@ -267,7 +275,9 @@ var app = new Vue({
 
 　　作用：绑定事件监听器，诸如键盘事件、点击事件等。
 
-* 语法糖：是指在不影响功能的情况下，添加某种方法实现同样的效果，从而方便程序开发。姑且称为"缩写方式"
+* 语法糖：便捷写法
+
+　　作用：在不影响功能的情况下，添加某种方法实现同样的效果，从而方便程序开发。
 
 例如：
 
@@ -403,13 +413,7 @@ Computed reversed message: "olleH"
 
 ### 1、为何要使用组件
 
-业务场景：
-
-![](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/TIMS.png)
-
-编程问题：
-
-　　一个简易聊天界面内有一些标准控件，如关闭按钮、输入框、发送按钮等，有的同学就要问了...
+　　例如一个简易聊天界面内有一些标准控件，如关闭按钮、输入框、发送按钮等，有的同学就要问了...
 
 　　乙：有什么难的不就是几个div，input吗，为什么非要用到组件呢。
 
@@ -435,6 +439,7 @@ Computed reversed message: "olleH"
 
    #### 全局注册
 
+```html
     <div id="app">
       <my-component></my-component>
     </div>
@@ -448,6 +453,7 @@ Computed reversed message: "olleH"
         el:'#app'
       })
     </script>
+```
 
 　　my-component 就是注册的组件自定义标签名称，推荐使用小写加减号分割的形式命名。
 
@@ -455,16 +461,19 @@ Computed reversed message: "olleH"
 
 　　注意template的DOM结构必须被一个元素包含也就是html标签，否则无法渲染。
 
-　　最后渲染的结果是
+　　渲染结果：
 
+```html
     <div id="app">
       <p>来自全局组件的内容</p>
     </div>
+```
 
 #### 局部注册
 
 　　在Vue实例中，使用components选项可注册局部组件，注册后的组件只有在该实例作用域下有效。组件中还可再次使用components选项，达到组件嵌套的作用，示例代码如下。
 
+```html
     <div id="app">
      <my-component></my-component>
     </div>
@@ -480,6 +489,7 @@ Computed reversed message: "olleH"
         }
       })
     </script>
+```
 
 [返回目录](#menu)
 

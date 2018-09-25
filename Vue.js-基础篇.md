@@ -203,6 +203,10 @@ var app = new Vue({
 
 <h3 id='Directives2'>2、条件渲染</h3>
 
+最终效果：
+
+![Directives2](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/Directives2.gif)
+
 ```html
 <div id="app">
   <p v-show="showTrue">{{ title }}</p>
@@ -215,6 +219,7 @@ var app = new Vue({
 	<p v-else>Not A/B/C</p>
   </div>
 </div>
+
 <script>
 var app = new Vue({
   el: '#app',

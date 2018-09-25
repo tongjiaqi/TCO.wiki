@@ -19,12 +19,12 @@ Author：佟佳奇
     *  条件渲染
     *  特殊指令
     *  绑定、监听、语法糖
+    *  小实例：ToduList 留言板
 *   [计算属性](#B3)
 *   <s>过滤器</s>
 *   [组件基础](#B4)
     *  组件与复用
-*   [实例](#B5)
-    *  TodoList 留言板
+*   [综合实例](#B5)
     *  ToduList 任务管理应用、待办列表
 *   [生命周期](#B6)
     *  生命周期钩子
@@ -151,6 +151,8 @@ var app = new Vue({
 * [特殊指令](#Directives3)：v-cloak、v-once
 
 * [绑定、监听、语法糖](#Directives4)：v-bind、v-on
+
+* [小实例：ToduList 留言板](#Directives5)
 
 <h3 id='Directives1'>1、数据渲染</h3>
 
@@ -301,6 +303,44 @@ var app = new Vue({
 </script>
 ```
 
+
+<h3 id='Directives5'>5、ToduList 留言板</h3>
+
+最终效果如下：
+
+![listEasy](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/listEasy.gif)
+
+```html
+<template>
+<div id="listEasy">
+    <input 
+      type="text" 
+      v-model="inputVal" 
+      v-on:keyup.enter="Btn" 
+      placeholder="按回车键也可以提交哦"/>
+    <button @click="Btn">提交</button>
+    <ul>
+      <li v-for="item in list">{{item}}</li>
+    </ul>
+</div>
+</template>
+<script>
+export default {
+    name: 'listEasy',
+    data: () => ({
+      inputVal: '',
+      list: []
+    }),
+    methods: {
+      Btn() {
+        this.list.push(this.inputVal);
+        this.inputVal = '';
+      }
+    }
+}
+</script>
+```
+
 [返回目录](#menu)
 
 ***
@@ -440,43 +480,6 @@ Computed reversed message: "olleH"
 ***
 
 <h2 id="B5">实例</h2>
-
-**ToduList 留言板**
-
-最终效果如下：
-
-![listEasy](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/listEasy.gif)
-
-```html
-<template>
-<div id="listEasy">
-    <input 
-      type="text" 
-      v-model="inputVal" 
-      v-on:keyup.enter="Btn" 
-      placeholder="按回车键也可以提交哦"/>
-    <button @click="Btn">提交</button>
-    <ul>
-      <li v-for="item in list">{{item}}</li>
-    </ul>
-</div>
-</template>
-<script>
-export default {
-    name: 'listEasy',
-    data: () => ({
-      inputVal: '',
-      list: []
-    }),
-    methods: {
-      Btn() {
-        this.list.push(this.inputVal);
-        this.inputVal = '';
-      }
-    }
-}
-</script>
-```
 
 **ToduList 任务管理应用、待办列表**
 

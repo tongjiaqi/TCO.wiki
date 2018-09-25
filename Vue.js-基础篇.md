@@ -461,7 +461,7 @@ Computed reversed message: "olleH"
 
 最终效果如下：
 
-![listEasy](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/listEasy.png)
+![listEasy](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/listEasy.gif)
 
 ```html
 <template>

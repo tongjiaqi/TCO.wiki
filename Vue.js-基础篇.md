@@ -24,7 +24,9 @@ Author：佟佳奇
 *   [组件详解](#B4)
     *  组件与复用
     *  组件通讯
-*   [生命周期](#B5)
+*   [实例](#B5)
+    *  TodoList
+*   [生命周期](#B6)
     *  生命周期钩子
 * * *
 
@@ -336,6 +338,8 @@ Original message: "Hello"
 
 Computed reversed message: "olleH"
 
+***
+
 <h2 id="B4">组件</h2>
 
 　　**组件(Component)是Vue.js最核心的功能**
@@ -435,7 +439,46 @@ Computed reversed message: "olleH"
 
 描述：都引入一个新的vue实例，然后通过分别调用这个实例的事件触发和监听来实现通信和参数传递。
 
-<h3 id="B5">生命周期</h3>
+***
+
+<h2 id="B5">实例</h2>
+
+**简易版 ToduList**
+
+```html
+<template>
+<div id="listEasy">
+    <input type="text" v-model="inputVal"/>
+    <button @click="Btn">提交</button>
+    <ul>
+      <li v-for="item in list">{{item}}</li>
+    </ul>
+</div>
+</template>
+<script>
+export default {
+    name: 'listEasy',
+    data: () => ({
+      inputVal: '',
+      list: []
+    }),
+    methods: {
+      Btn() {
+        this.list.push(this.inputVal);
+        this.inputVal = '';
+      }
+    }
+}
+</script>
+```
+
+![listEasy](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/listEasy.png)
+
+**完整版 ToduList**
+
+***
+
+<h3 id="B6">生命周期</h3>
 
 官网API：https://cn.vuejs.org/v2/api/#实例方法-生命周期
 

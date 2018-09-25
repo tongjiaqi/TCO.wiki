@@ -25,7 +25,8 @@ Author：佟佳奇
     *  组件与复用
     *  组件通讯
 *   [实例](#B5)
-    *  TodoList
+    *  TodoList 留言板
+    *  ToduList 任务管理应用、待办列表
 *   [生命周期](#B6)
     *  生命周期钩子
 * * *
@@ -443,7 +444,11 @@ Computed reversed message: "olleH"
 
 <h2 id="B5">实例</h2>
 
-**简易版 ToduList**
+**ToduList 留言板**
+
+最终效果如下：
+
+![listEasy](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/listEasy.png)
 
 ```html
 <template>
@@ -476,9 +481,46 @@ export default {
 </script>
 ```
 
-![listEasy](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/listEasy.png)
+**ToduList 任务管理应用、待办列表**
 
-**完整版 ToduList**
+麻雀虽小，五张俱全。涉及到了组件化、双向绑定、自定义事件的触发与监听、计算属性等概念。
+
+课下任务：自行补充多选、删除、编辑等功能
+
+最终效果如下：
+
+![todolist](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todolist.gif)
+
+组件设计
+
+    +-----------------------+
+    |                       |
+    |  +-----------------+  |
+    |  |    Todo Add     |  |
+    |  +-----------------+  |
+    |  +-----------------+  |
+    |  |                 |  |
+    |  |    Todo List    |  |
+    |  |+---------------+|  |
+    |  ||   Todo Item   ||  |
+    |  |+---------------+|  |
+    |  |+---------------+|  |
+    |  ||   Todo Item   ||  |
+    |  |+---------------+|  |
+    |  |+---------------+|  |
+    |  ||   Todo Item   ||  |
+    |  |+---------------+|  |
+    |  |                 |  |
+    |  +-----------------+  |
+    |                       |
+    +-----------------------+
+
+构建页面，组件准备如下：
+
+* TodoAdd ：输入框及添加按钮
+* TodoList：任务列表，里面有每个任务清单(Todo Item)
+
+
 
 ***
 

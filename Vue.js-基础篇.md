@@ -448,7 +448,7 @@ Computed reversed message: "olleH"
 ```html
 <template>
 <div id="listEasy">
-    <input type="text" v-model="inputVal"/>
+    <input type="text" v-model="inputVal" v-on:keyup.enter="Btn" placeholder="按回车键也可以提交哦"/>
     <button @click="Btn">提交</button>
     <ul>
       <li v-for="item in list">{{item}}</li>

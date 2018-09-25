@@ -34,6 +34,8 @@ Author：佟佳奇
 
 　　学习任何一种框架，实现一个Hello World应用，是最快了解该框架特性的途径。
 
+　　执行以下代码，页面出现 Hello World!，表示你已经完成了Hello World的试炼。
+
 ```html
 <div id="app">
   {{ message }}
@@ -48,13 +50,7 @@ Author：佟佳奇
     })
 </script>
 ```
-
-　　执行以上代码，页面出现 Hello World!，表示你已经完成了Hello World的试炼，是不是很简单呢。
-
 　　看起来这跟渲染一个字符串模板非常类似，但是 Vue 在背后做了大量工作。
-
-
-> Look！现在**数据和 DOM **已经被建立了**关联**，所有东西都是**响应式**的。打开你的浏览器的 JavaScript 控制台 (就在这个页面打开)，并修改 app.message 的值，你将看到上例相应地更新。不会？没关系！打开谷歌浏览器控制台F12，Console下手动输入`app.message = 123` 后回车。执行后你将会看到页面输出的值已经被改变，**已证数据与DOM关联，并实时更新**。
 
 #### 1. 我们先看元素，在`DIV`中包裹着 `{{ message }}` 是什么意思呢。
 
@@ -156,6 +152,10 @@ var app = new Vue({
 
 <h3 id='Directives1'>1、数据渲染</h3>
 
+最终效果：
+
+![Directives1](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/Directives1.png)
+
 ```html
 <div id="app">
   <p>{{ title1 }}{{ title2 }}</p>
@@ -171,6 +171,7 @@ var app = new Vue({
   <label>留言：</label><input v-model="message" placeholder="edit me">
   <p>留言内容: {{ message }}</p>
 </div>
+
 <script>
 var app = new Vue({
   el: '#app',

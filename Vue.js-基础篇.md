@@ -485,7 +485,7 @@ export default {
 
 麻雀虽小，五张俱全。涉及到了组件化、双向绑定、自定义事件的触发与监听、计算属性等概念。
 
-课下任务：自行补充多选、删除、编辑等功能
+课下任务：自行补充删除、编辑、时间等功能
 
 最终效果如下：
 
@@ -520,6 +520,113 @@ export default {
 * TodoAdd ：输入框及添加按钮
 * TodoList：任务列表，里面有每个任务清单(Todo Item)
 
+实现流程：在TodoList组件中引入TodoAdd
+
+目录：`src/components/TodoAdd.vue`
+
+```html
+<template>
+  <div id="addTodo">
+    <input type="text" name="" class="input" value="" v-model="todo" @keyup.enter="addTodo">
+    <button type="button" name="button" @click="addTodo">添加</button>
+  </div>
+</template>
+<script>
+export default {
+  name: 'addTodo',
+  data: () => ({
+    todo: ''
+  }),
+  methods: {
+    addTodo() {
+      if(this.todo) {
+        this.$emit('add', this.todo)
+        this.todo = ''
+      } else {
+        alert('内容不能为空')
+      }
+    }
+  }
+}
+</script>
+<style scoped>
+.input {
+  min-width: 200px;
+}
+</style>
+```
+
+目录：`src/components/TodoList.vue`
+
+```html
+<template>
+  <div id="todoList">
+    <h1>Todo List</h1>
+    <todo-add v-on:add="addTodo"></todo-add>
+    <ul class="todos">
+      <li v-for="todo, index in todos" class="todo">
+        <input type="checkbox" name="" value="" :checked="todo.isCompleted" @click="completed(index)">
+        <span :class="todo.isCompleted ? 'completed' : ''" @click="completed(index)">
+          <em>{{ index }}.</em>{{ todo.text }}
+    	</span>
+      </li>
+    </ul>
+    <div>
+      <p v-show="todos.length === 0">请添加待办事项</p>
+      <p v-show="todos.length !== 0">
+共 <strong>{{ todos.length }}</strong> 个待办事项。{{ completedCounts }} 个已完成，{{ notCompletedCounts }} 个未完成。
+      </p>
+    </div>
+  </div>
+</template>
+<script>
+import TodoAdd from './TodoAdd.vue'
+export default {
+  name: 'TodoList',
+  components: {
+    TodoAdd
+  },
+  data: () => ({
+    todos: []
+  }),
+  computed: {
+    completedCounts() {
+      return this.todos.filter(item => item.isCompleted).length
+    },
+    notCompletedCounts() {
+      return this.todos.filter(item => !item.isCompleted).length
+    }
+  },
+  methods: {
+    completed(index) {
+      this.todos[index].isCompleted = !this.todos[index].isCompleted
+    },
+    addTodo(todo) {
+      this.todos.push({
+        text: todo,
+        isCompleted: false
+      })
+    }
+  }
+}
+</script>
+<style scoped>
+#todoList {
+  margin: 0 auto;
+  max-width: 350px;
+}
+.todos li {
+  list-style: none;
+}
+.todo {
+  text-align: left;
+  cursor: pointer;
+}
+.completed {
+  text-decoration: line-through;
+}
+</style>
+```
 
 
 ***

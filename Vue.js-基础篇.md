@@ -10,7 +10,7 @@ Author：佟佳奇
 
 ***
 
-## Content 目录
+<h2 id="menu">Content 目录</h2>
 
 *   [Hello World](#B1)
     *  结构分析
@@ -131,6 +131,11 @@ var app = new Vue({
 > Vue 实例也代理了 data 对象上所有的属性，因此访问 app.message 等价于访问 app.$data.message。
 
 > Vue 将会递归将 data 的属性转换为 getter/setter，从而让 data 的属性能够**响应数据变化**。
+
+
+[返回目录](#menu)
+
+***
 
 <h2 id="B2">内置指令</h2>
 
@@ -297,6 +302,10 @@ var app = new Vue({
 </script>
 ```
 
+[返回目录](#menu)
+
+***
+
 <h2 id="B3">计算属性</h2>
 
 　　模板内的表达式非常便利，但是设计它们的初衷是用于简单运算的。在模板中放入太多的逻辑会让模板过重且难以维护。例如：
@@ -338,6 +347,8 @@ var app = new Vue({
 Original message: "Hello"
 
 Computed reversed message: "olleH"
+
+[返回目录](#menu)
 
 ***
 
@@ -439,6 +450,8 @@ Computed reversed message: "olleH"
 扼要：new vue
 
 描述：都引入一个新的vue实例，然后通过分别调用这个实例的事件触发和监听来实现通信和参数传递。
+
+[返回目录](#menu)
 
 ***
 
@@ -628,6 +641,7 @@ export default {
 </style>
 ```
 
+[返回目录](#menu)
 
 ***
 
@@ -788,6 +802,6 @@ var app = new Vue({
 
 上一篇: [Vue入坑](https://github.com/tongjiaqi/Training-Course-Outline/wiki/Vue.js-%E5%85%A5%E5%9D%91%E7%AF%87)
 
-[返回目录](https://github.com/tongjiaqi/Training-Course-Outline/wiki/%E5%89%8D%E7%AB%AF%E6%A1%86%E6%9E%B6) 
+[返回大纲](https://github.com/tongjiaqi/Training-Course-Outline/wiki/%E5%89%8D%E7%AB%AF%E6%A1%86%E6%9E%B6) 
 
 下一篇: [Vue进阶篇](https://github.com/tongjiaqi/Training-Course-Outline/wiki/Vue.js-%E8%BF%9B%E9%98%B6%E7%AF%87)

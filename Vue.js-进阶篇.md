@@ -26,6 +26,10 @@ Author：佟佳奇
 
 <h3 id="C1">Vue 工程构建 (搭脚手架)</h3>
 
+效果流程图：
+
+![vuecli](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/vuecli.gif)
+
 定义：输入命令泛指，运行**GIT**并输入指定的命令，或直接打开**CMD**
 
 环境：[NodeJS LTS](https://nodejs.org/en/)、[GIT](https://git-scm.com/)

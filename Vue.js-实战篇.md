@@ -23,6 +23,8 @@ Author：佟佳奇
 
 *   [Echarts 数据可视化](#Echarts)
 
+*   [socket.io 实时通信](#Socket)
+
 ***
 
 开发问题
@@ -354,6 +356,40 @@ export default {
 
 ***
 
+<h3 id="Socket">socket.io 实时通信</h3>
+
+前言：前端与后端交互时，一般都使用ajax，但ajax无法实时获取更新的数据，采用轮询方式开销会非常大,且后端也无法主动推送数据给前端。vue提供了socket.io来解决这个问题，一旦数据进行更新，服务端可主动将数据推送至客户端，常用于消息类推送的场景中。
+
+简述：基于Node.js、支持WebSocket的协议用于实时通信、跨平台的开源框架
+
+优势：Socket.IO会根据浏览器对通讯机制的支持情况,选择最佳方式实现网络实时通信。
+
+> Socket.IO是一个完全由JavaScript实现、基于Node.js、支持WebSocket的协议用于实时通信、跨平台的开源框架。Socket.IO除了支持WebSocket通讯协议外，还支持许多种轮询（Polling）机制以及其它实时通信方式，并封装成了通用的接口，并且在服务端实现了这些实时机制的相应代码。 
+
+Socket通信运行流程：
+
+1. 服务端启动Socket监听端口，监听是否有客户端连接进来，即Watch Socket；
+
+2. 客户端通过http协议发送请求报文，服务端响应请求后会将协议升级为WebSocket，并创建一个新的Socket对象，客户端Socket随即与服务端Socket进行连接和通信，且客户端不再与Watch Socket通信；
+
+3. Watch Socket继续监听是否有其它客户端连接。
+
+安装依赖：`npm i vue-socket.io socket.io-client -S`
+
+全局引入：
+
+main.js
+
+```javascript
+import VueSocketio from 'vue-socket.io';
+
+import socketio from 'socket.io-client';
+
+Vue.use(VueSocketio, socketio('xxxx:80')); // xxxx 填后台给的socket地址，端口号根据实际后台端口写
+
+```
+
+***
 
 上一篇: [Vue进阶篇](https://github.com/tongjiaqi/Training-Course-Outline/wiki/Vue.js-%E8%BF%9B%E9%98%B6%E7%AF%87)
 

@@ -13,12 +13,16 @@ Author：佟佳奇
 ## Content 目录
 
 *   [Vue 工程构建](#C1)
+    *   安装环境依赖
+    *   vue-cli 推荐模板
+    *   vue-cli 搭建项目
+    *   交互式问答
 *   [Vue 路由](#C2)
     *   [Vue 路由搭建](#C2-1)
     *   [Vue 路由解析](#C2-2)
     *   [Vue 路由视图](#C2-3)
 *   [Vue 组件](#C3)
-    *   [Vue 组件通讯]
+    *   Vue 组件通讯
 *   [Swiper 实现轮播图](#C4)
 *   [Echarts 数据可视化](#C5)
 *   [Axios 网络请求](#C6)
@@ -34,57 +38,57 @@ Author：佟佳奇
 
 环境：[NodeJS LTS](https://nodejs.org/en/)、[GIT](https://git-scm.com/)
 
-依赖：`webpack`、`vue`、`vue-cli`，输入命令 `npm install -g webpack vue vue-cli`
+依赖：`webpack`、`vue`、`vue-cli`
 
-> npm: 包管理工具、install: 下载、-g: 代表全局安装
+安装：终端输入 `npm install -g webpack vue vue-cli`  （npm: 包管理工具、install: 下载、-g: 代表全局安装）
 
-版本：输入命令 `node -v` \ `vue -V`
+版本：终端输入 `vue -V`
 
-模板：输入命令 `vue list`
+模板：终端输入 `vue list`
 
-> vue-cli 推荐模板：
+**vue-cli 推荐模板：**
 
-* webpack：一个全面的webpack+vue-loader的模板，功能包括热加载，linting,检测和CSS扩展。
+    * webpack：一个全面的webpack+vue-loader的模板，功能包括热加载，linting,检测和CSS扩展。
 
-* webpack-simple：一个简单webpack+vue-loader的模板，不包含其他功能，让你快速的搭建vue的开发环境。
+    * webpack-simple：一个简单webpack+vue-loader的模板，不包含其他功能，让你快速的搭建vue的开发环境。
 
-* browserify：一个全面的Browserify+vueify 的模板，功能包括热加载，linting,单元检测。
+    * browserify：一个全面的Browserify+vueify 的模板，功能包括热加载，linting,单元检测。
 
-* browserify-simple：一个简单Browserify+vueify的模板，不包含其他功能，让你快速的搭建vue的开发环境。
+    * browserify-simple：一个简单Browserify+vueify的模板，不包含其他功能，让你快速的搭建vue的开发环境。
 
-* simple：一个最简单的单页应用模板。
+    * simple：一个最简单的单页应用模板。
 
-搭建：输入命令 `vue init <template-name> <project-name>`
+搭建：终端输入 `vue init <template-name> <project-name>`
 
 * `<template-name>`：表示模板名称，vue-cli官方为我们提供了5种模板
 
 * `<project-name>`：标识项目名称，这个你可以根据自己的项目来起名字，如果不输入，默认将当前目录作为项目目录。
 
-**在实际开发中，一般我们都会使用webpack这个模板**
+* 在实际开发中，一般我们都会使用webpack这个模板
 
-> 输入命令后，(交互式问答) 会询问我们几个简单的选项，我们根据自己的需要进行填写就可以了。
+**交互式问答**
 
-* `? Generate project in current directory? (Y/n)` 是否在当前目录中生成项目 **回车即可**
+    * `? Generate project in current directory? (Y/n)` 是否在当前目录中生成项目，回车即可！
 
-* `? Target directory exists. Continue? (Y/n)` 当前目录已确认，是否继续 **回车即可**
+    * `? Target directory exists. Continue? (Y/n)` 当前目录已确认是否继续，回车即可！
 
-* `? Project name (project-name)` 项目的名称（默认是文件夹的名称），项目的名称不能有大写，不能有中文，否则会报错 **回车即可**
+    * `? Project name (project-name)` 项目的名称（默认是文件夹的名称），项目的名称不能有大写，不能有中文否则会报错，回车即可！
 
-* `? Project description (A Vue.js project)` 项目描述，中英无限制，描述下项目做什么就OK。**回车即可**
+    * `? Project description (A Vue.js project)` 项目描述，中英无限制，描述下项目做什么就OK，回车即可！
 
-* `? Author` 作者，如果你有配置git的作者，它会读取。**回车即可**
+    * `? Author` 作者，如果你有配置git的作者，它会读取，回车即可！
 
-* `? Vue build (Use arrow keys)` 选择打包方式，有两种方式（runtime和standalone），使用默认即可
+    * `? Vue build (Use arrow keys)` 选择打包方式，有两种方式（runtime和standalone），使用默认即可！
 
-* `? Install vue-router? (Y/n)` 是否安装路由，一般都要安装 **回车即可**
+    * `? Install vue-router? (Y/n)` 是否安装路由，一般都要安装，回车即可！
 
-* `? Use ESLint to lint your code? (Y/n)` 是否启用eslint检测规则，直接输入 **N** ！
+    * `? Use ESLint to lint your code? (Y/n)` 是否启用eslint检测规则，N！
 
-* `? Setup unit tests (Y/n)` 是否安装单元测试，直接输入 **N** ！
+    * `? Setup unit tests (Y/n)` 是否安装单元测试，N！
 
-* `? Setup e2e tests with Nightwatch? (Y/n) ` 是否安装e2e测试，直接输入 **N** ！
+    * `? Setup e2e tests with Nightwatch? (Y/n) ` 是否安装e2e测试，N！
 
-* 询问是否安装时，直接选择npm install安装，完成后根据提示指令输入命令 `npm run dev`
+    * 询问是否安装时，直接选择npm install安装，完成后根据提示指令输入命令 `npm run dev`
 
 ***
 
@@ -103,7 +107,7 @@ Author：佟佳奇
 
 <h3 id="C2-1">Vue 路由搭建</h3>
 
-　　Vue-cli工程在搭建时安装Vue-router将会帮你自动配置路由，可跳过此章节到[Vue路由解析](#c3)。
+★★★ 在用 `vue-cli` 搭建项目过程中安装过 `vue-router` ，则无需配置，可跳过此章节到[Vue路由解析](#c3)。
 
 1、安装路由
 
@@ -157,7 +161,7 @@ new Vue({
 
 **接下来，就可以通过路径来切换我们的页面了！**
 
-　　进入项目目录，运行CMD，输入指令 `npm run dev`，运行成功后终端会给出网址，复制然后再浏览器运行
+　　进入项目目录，终端输入 `npm run dev`，运行成功后终端会给出网址，浏览器运行
 
 　　切记：项目在运行中时，不得退出终端。
 

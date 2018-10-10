@@ -1,6 +1,6 @@
 # Welcome
 
-**[Training-Course-Outline](https://github.com/tongjiaqi/)**
+**[Training-Course-Outline](https://github.com/tongjiaqi/TCO)**
 
 **Author：佟佳奇**
 

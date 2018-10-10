@@ -1,12 +1,22 @@
 # NodeJS攻略
 
++ [前言](#introduction)
++ [Hello World](#HelloWorld)
++ [搭建 NodeJS Web 应用解读](#NodeJS_Web)
++ [快速创建 NodeJS Web 应用](#go_NodeJS)
+    * 框架及工具类
+    * Express-Generator
+    * Koa-Generator
+
+<h2 id="introduction">前言</h2>
+
 打上标签：全栈，后端，解析器，跨平台(浏览器，桌面应用'exe'，移动端应用)。
 
 安装：[Nodejs LTS](https://nodejs.org/en/) 
 
 检测：命令行(cmd)执行 `node -v` , 如果输出版本号，代表安装成功
 
-## Hello World
+<h2 id="HelloWorld">Hello World</h2>
 
 创建NodeJS项目，并在目录中创建helloworld.js
 
@@ -14,6 +24,11 @@ helloworld.js
 
 ```javascript
   console.log('Hello World')
+```
+
+windows快捷命令，快速新建文件夹并编写内容
+```cmd
+  echo "hello world">helloworld.js
 ```
 
 进入目录，命令行(cmd)执行 
@@ -26,11 +41,12 @@ helloworld.js
 
 helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
 
-![HelloWorld](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/NodeJS/HelloWorld.gif)
+![HelloWorld](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/nodeJS/Hello.gif)
 
 ***
 
-## 搭建 NodeJS Web 应用模块分析
+
+<h2 id="NodeJS_Web">搭建 NodeJS Web 应用解读</h2>
 
 * 我们需要提供Web页面，因此需要一个HTTP服务器
 
@@ -46,24 +62,61 @@ helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
 
 ***
 
-## 快速创建 NodeJS Web 应用
+<h2 id="go_NodeJS">快速创建 NodeJS Web 应用</h2>
 
 ### 准备工作
 
 环境：NodeJS
 
-框架：express
+框架：express、koa
 
-工具类：[Express Generator](http://www.expressjs.com.cn/starter/generator.html)
+工具类：
 
-通过一个基于express框架的应用生成器工具类(Express Generator)可以快速创建一个应用的骨架。
+> 通过应用生成器工具类可以快速创建一个应用的骨架
 
-安装：`npm install express-generator -g`
+　　Express-Generator，框架express的快速生成器，需要全局安装
 
-说明：`express -h`  列出所有可用的命令行选项
+　　Koa-Generator，框架koa的快速生成器，需要全局安装
 
-搭建：进入项目文件后打开命令行工具输入 `express --view=pug`
+```javascript
+  //Express Generator安装示范
+  npm install express-generator -g
+  //koa-generator 安装示范
+  npm install koa-generator -g
+```
 
-运行：`npm start`
+工具类使用方法：
+
+　　[express-generator](#express-generator)
+
+　　[koa-generator](#koa-generator)
+
+<h3 id="express-generator">express-generator</h3>
+
+
+命令行
+
+```javascript
+  //说明命令，列出所有可用的命令行选项
+  express -h
+  //搭建命令
+  express --view=pug
+  //运行命令
+  npm start
+```
+
+<h3 id="koa-generator">koa-generator</h3>
+
+命令行
+
+```javascript
+  //说明命令，列出所有可用的命令行选项
+  koa2 -h
+  //搭建命令，obj是你的项目名，非必填项，为空则不新建文件夹，以根目录为主搭建项目。
+  koa2 obj
+  //运行命令
+  npm start
+```
+
 
 

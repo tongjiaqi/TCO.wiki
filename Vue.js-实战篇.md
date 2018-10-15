@@ -77,6 +77,8 @@ vue.js+axios：session丢失问题
   import VueAxios from 'vue-axios'
   //注册
   Vue.use(VueAxios,axios)
+  //写入Vue原型链内
+  Vue.prototype.axios = axios
   //导入
   new Vue({
     axios

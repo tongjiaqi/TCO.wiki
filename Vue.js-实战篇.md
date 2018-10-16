@@ -11,7 +11,11 @@ Author：佟佳奇
 ***
 * [vue-cli 请求跨域](#A)
 
-*   [Axios 网络请求](#Axios)
+* [Vue-cli 调用后台接口](#ajax)
+
+  * [Axios 网络请求基本操作](#Axios)
+
+  * [Axios 网络请求登录安全Token](#Token)
 
 * Vue UI框架
 
@@ -30,7 +34,6 @@ Author：佟佳奇
 ***
 <h3 id="A">vue-cli 请求跨域</h3>
 
-
 方法：在webpack内配置proxyTable
 
 修改文件：/config/index.js
@@ -38,22 +41,56 @@ Author：佟佳奇
 ```javascript
 dev: {
     proxyTable: {
+
       '/api': {
         //设置调用接口域名和端口号
         target: 'http://192.168.200.18:8080/',
+
         changeOrigin: true,
+
         pathRewrite: {
+
           '/api': '/'
           //这里理解成用‘/api’代替target里面的地址，后面组件中我们调接口时直接用api代替
           //比如调用'http://192.168.200.18:8080/user/add'，直接写‘/api/user/add’即可
+
         }
+
       }
     },
 ```
 
 ***
 
-<h3 id="Axios">Axios 网络请求</h3>
+<h3 id="ajax">Vue-cli 调用后台接口</h3>
+
+　　在接触Vue之前想必都是在用JQ的AJAX，使用Vue重构项目后，该如何下手呢。
+
+　　我们先来了解一下官方历史
+
+　　Vue1.0 版本官方采用的是 `Vue-request`，
+
+　　Vue2.0 版本官方将用 `Axios` 来替代 `Vue-request`。
+
+**功能特性：**
+
+* 从浏览器中创建 XMLHttpRequests
+
+* 从 node.js 创建 http 请求
+
+* 支持 Promise API
+
+* 拦截请求和响应
+
+* 转换请求数据和响应数据
+
+* 取消请求
+
+* 自动转换 JSON 数据
+
+* 客户端支持防御 XSRF
+
+<h3 id="Axios">Axios 网络请求基本操作</h3>
 
 * 引入模块
 
@@ -73,12 +110,17 @@ dev: {
   //引入依赖
   import axios from 'axios'
   import VueAxios from 'vue-axios'
+
   //注册
   Vue.use(VueAxios,axios)
+
   Vue.prototype.$http = axios
+
   //导入
   new Vue({
+
     axios
+
   })
 ```
 
@@ -93,11 +135,8 @@ dev: {
 this.$http.get('http://jsonplaceholder.typicode.com/users',{
 
     params:{
-
         firstName: 'Tong',
-
         lastName: 'JiaQi'
-
     }
 
   }).then((response) => {
@@ -121,9 +160,9 @@ this.$http.get('http://jsonplaceholder.typicode.com/users',{
 
 var params = new URLSearchParams();
 
-params.append('firstName', 'Tong');
+    params.append('firstName', 'Tong');
 
-params.append('lastName', 'JiaQi');
+    params.append('lastName', 'JiaQi');
 
 this.$http.post('http://jsonplaceholder.typicode.com/users',params).then((response) => {
 
@@ -175,6 +214,33 @@ Vue.prototype.$http = http
     axios.defaults.withCredentials = true;
 ```
 
+<h3 id="Token">Axios 网络请求登录安全Token</h3>
+
+* 应用场景：每次请求接口时，需要在headers添加对应的Token验证
+
+* 究竟什么是Token？ 工作原理是什么
+
+    * Token是你验证身份的密钥，遵从oauth2.0规范，原理就是 **用户登录的时候** 把用户的相关信息 **加上自己加密字符做一个hash加密生成一串字符** 返回给客户端
+
+* Token是平台的功能，还是一种解决方案
+
+    * Token是一种认证方式和平台无关就像原来后端使用**Session认证**一样，只能说token更灵活。
+
+实现前置：登录的时候需要拿到token值，需要跟后端配合才能拿到，必须确保Axios开启了头部授权，也就是`withCredentials`
+
+实现过程：访问后台登陆接口成功后，将后端提供的Token储存到HTTP请求头，登陆后每次调用后端接口时都会携带这个保存到请求头中的Token，即可实现身份验证。
+
+```javascript
+//
+axios.post('login.do', {
+  "NickName": "admin",
+  "Password": "123465"
+}).then(res => {
+  axios.defaults.headers.common['Authorization'] = res.headers.authorization
+})
+```
+
+后续我将加入，判断Token是否存在、是否失效，权限控制等。
 
 ***
 

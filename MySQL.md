@@ -105,7 +105,7 @@
 
   查找路径：HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Services\Eventlog\Application\MySQL
 
-3. 删除文件夹msyql
+3. 删除文件夹mysql
 
   路径：C:\Documents and Settings\All Users
 

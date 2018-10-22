@@ -1,17 +1,19 @@
 
 <h2>目录<h/2>
 
-* [安装MySQL](#install)
++ MySQL
+    * [安装MySQL](#install)
+    * [删除MySQL](#delete)
+    * [MySQL5.5 命令](#cmd)
++ Navicat
 
-* [删除MySQL](#delete)
-
-* [MySQL5.5 命令](#cmd)
+***
 
 <h4 id="install">安装 MySQL5.5</h4>
 
 32位安装包：https://gitee.com/tjq97/templet/blob/master/mysql-essential-5.1.53-win32.msi
 
-64位安装包:https://gitee.com/tjq97/templet/blob/master/mysql-5.5.17-winx64.msi
+64位安装包：https://gitee.com/tjq97/templet/blob/master/mysql-5.5.17-winx64.msi
 
 安装步骤
 
@@ -127,3 +129,12 @@ mysql服务的启动和停止
 解释：-u后面跟用户名，-p后面跟密码
 
 实例：mysql -uroout -p123456
+
+
+***
+
+<h4 id="Navicat">Navicat</h4>
+
+！断网安装：https://gitee.com/tjq97/templet/blob/master/navicat.rar
+
+安装前，断网安装，输入注册码注册，重启即可。

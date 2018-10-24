@@ -24,9 +24,7 @@
 
 4. 命令：`npm i body-parser socket.io -S`
 
-### 三、模块部署
-
-前端模块部署
+### 三、前端模块部署
 
 更改 `main.js`
 
@@ -51,16 +49,17 @@ Vue.use(VAxios, axios)
 
 // vueg  转场动画
 const options = {
-    forwardAnim: 'fadeInRight',
-    duration:0.2
+  forwardAnim: 'fadeInRight', //前进动画，默认为fadeInRight 
+  duration:0.2                //转场动画时长，默认为0.3，单位秒
+  //官网：https://github.com/jaweii/vueg
 }
 
-Vue.use(vueg, options)
+Vue.use(vueg, router, options) // 一定要在router实例化之后，否则会报错
 
 // fastclick,解决移动端300ms延迟
 if ('addEventListener' in document) {
     document.addEventListener('DOMContentLoaded', function() {
-        FastClick.attach(document.body)
+      FastClick.attach(document.body)
     }, false)
 }
 
@@ -102,11 +101,23 @@ export default new Vuex.Store({
 })
 ```
 
+修改入口文件：index.html
 
-
-
-
-
-
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,height=device-height,
+    initial-scale=1.0,user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <title>qq</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- built files will be auto injected -->
+  </body>
+</html>
+```
 
 

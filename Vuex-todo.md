@@ -217,8 +217,9 @@ export default {
 </script>
 ```
 
-```javascript
 Vuex文件路径：src/store/index.js
+
+```javascript
 export default new Vuex.Store({
    state:{
       list:[]
@@ -238,6 +239,13 @@ export default new Vuex.Store({
 })
 ```
 
-成功后效果图
+成功后效果图：
 
 ![todoCommit2](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoCommit2.gif)
+
+
+监听Vuex变动，可以下载一个Chrome插件神器，`vue-devtools`
+
+安装教程：https://segmentfault.com/a/1190000009682735
+
+

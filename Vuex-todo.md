@@ -217,6 +217,7 @@ export default {
 </script>
 ```
 
+```javascript
 Vuex文件路径：src/store/index.js
 export default new Vuex.Store({
    state:{
@@ -239,4 +240,4 @@ export default new Vuex.Store({
 
 成功后效果图
 
-![todoCommit](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoCommit.gif)
+![todoCommit2](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoCommit2.gif)

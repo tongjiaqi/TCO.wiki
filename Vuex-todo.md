@@ -1,11 +1,35 @@
 # vuex 入门试炼
 
-> Vuex 是一个专为 Vue.js 应用程序开发的状态管理模式。它采用集中式存储管理应用的所有组件的状态，并以相应的规则保证状态以一种可预测的方式发生变化。Vuex 也集成到 Vue 的官方调试工具 devtools extension，监听到状态的流动。
+## 概念：
 
-![vuex](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/vuex.png)
+* 专为vue.js应用程序开发的状态管理模式
 
+* 采用集中式存储管理应用的所有组件的状态
 
-试炼：todo
+* 以相应的规则保证状态以一种可预测的方式发生变化
+
+## 什么情况下使用Vuex：
+
+1. 多个视图依赖于同一状态（特指依赖多层嵌套组件的某一状态）
+
+2. 来自不同视图的行为需要变更同一状态
+
+## Vuex核心概念：
+
+    store: 类似容器，包含应用的大部分状态，
+           一个页面只能有一个store，
+           状态存储是响应式的，
+           不能直接改变store中的状态，唯一途径是提交（commit）mutations
+
+    State: 包含所有应用级别状态的对象
+
+    Actions: 包含异步操作、提交mutaions改变状态
+
+    Mutations: 唯一修改状态的事件的回调函数
+
+    Modules: 将store分割成不同的模块
+
+## 试炼：todo
 
 样板：http://todomvc.com/examples/vue/
 
@@ -22,13 +46,13 @@
 ![todo](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todo.gif)
 
 
-第一步，搭建项目
+### 第一步，搭建项目
 
 命令：`vue init webpack vxdemo`
 
 命令：`cd vxdemo && vue i vuex -S`
 
-第二步，部署模块（Vuex）
+### 第二步，部署模块（Vuex）
 
 修改文件：src/main.js
 
@@ -61,7 +85,7 @@ export default new Vuex.Store({
 })
 ```
 
-第三步，搭建静态
+### 第三步，搭建静态
 
 修改文件：src/components/HelloWorld.vue
 
@@ -180,9 +204,9 @@ export default new Router({
 ![todoStatic](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoStatic.gif)
 
 
-第四步，状态管理
+### 第四步，状态管理 - 存数据
 
-先来绑定input键盘事件，随后将value数据输出到vuex中进行管理。
+Tong：先来绑定input键盘事件，随后将value数据输出到vuex store进行管理。
 
 静态文件路径：src/components/HelloWorld.vue
 
@@ -207,11 +231,13 @@ export default {
     keyupE(ev){
       // 获取当前文本框的值
       console.log(ev.target.value);
-      // 将Value存到Vuex中。
-      // @ 使用 commit 将数据按类型提交到 vuex 中的 mutations。
+      // 将Value存到 vuex store 中。
+      // @ 使用 commit 将数据按类型提交到 vuex store 中的 mutations。
       // @ 格式：this.$store.commit('类型',数据)
       // @ 类型名字不固定，语义化即可，作为变量名的存在。
       this.$store.commit('add',ev.target.value)
+      //确认后清空输入值
+      ev.target.value = '';
     }
   }
 }
@@ -225,16 +251,17 @@ export default new Vuex.Store({
    state:{
       list:[]
    },
+   // 同步操作，唯一能够改变 state 的选项。
    mutations:{
       add:(state,payLoad)=>{
-        // vuex 默认自动传一个状态，再携带一个参数
-        // 也就是状态(state)和载荷(payLoad=input Value)
+        // 参数说明：state，自身携带Store state，供内部调用，必写。
+        // 参数说明：payLoad 载荷(也就是 input Value 值)
         console.log(payLoad)
-        state.list.push(payLoad); // 保存到state，记住只能在mutations中更改操作state。
+        state.list.push(payLoad); // 保存到state
       }
    },
+   // 异步操作，需要调用 mutations 内的方法才能改变 state。
    actions:{
-      // 不允许在这更改操作state
       //...
    }
 })
@@ -244,9 +271,57 @@ export default new Vuex.Store({
 
 ![todoCommit3](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoCommit3.gif)
 
+> Vuex 也集成到 Vue 的官方调试工具 devtools extension，利用谷歌浏览器插件机制，监听状态的流动。
+
 Chrome插件神器：`vue-devtools `
 
 作用：监听Vuex变动
 
 安装：使用[chrome商店](http://www.ggfwzs.com/)下载安装`vue-devtools`
 
+### 第五步，状态管理 - 取数据
+
+Tong：需要点击选项卡拿到的对应状态的数据。
+
+知识点：Vuex 的辅助函数 “ mapState ”
+
+修改组件：src/components/all.vue
+
+```html
+<template>
+  <div class="all">
+    <p>all</p>
+    <ul>
+      <li v-for="item in list" :key="item">
+        <input type="checkbox">
+        {{item}}
+      </li>
+    </ul>
+  </div>
+</template>
+
+<script>
+import { mapState } from "vuex";
+export default {
+  name: 'all',
+  data () {
+    return {
+
+    }
+  },
+  computed:{
+    ...mapState(['list'])
+  }
+}
+</script>
+```
+
+效果图：
+
+![todoMapState](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoMapState.gif)
+
+
+
+Vuex 流程图：
+
+![vuex](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/vuex.png)

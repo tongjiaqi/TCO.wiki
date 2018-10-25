@@ -68,7 +68,10 @@ export default new Vuex.Store({
 ```html
 <template>
   <div class="hello">
-      <input type="text" autofocus="你打算做什么？" autocomplete="off" @keyup.enter="keyupE">
+      <input type="text" 
+          autofocus="autofocus"
+          autocomplete="off"
+          placeholder="你打算做什么？">
       <ul>
         <router-link to="/all" tag="li">所有</router-link>
         <router-link to="/active" tag="li">未完成</router-link>
@@ -130,8 +133,110 @@ export default {
 </script>
 ```
 
+配置路由：src/router/index.js
+
+```javascript
+import Vue from 'vue'
+import Router from 'vue-router'
+import HelloWorld from '@/components/HelloWorld'
+
+import all from '@/components/all'
+import active from '@/components/active'
+import completed from '@/components/completed'
+
+Vue.use(Router)
+
+export default new Router({
+  routes: [
+    {
+      path: '/',
+      name: 'HelloWorld',
+      component: HelloWorld,
+      children:[
+        {
+          path:'all',
+          name:'all',
+          component:all
+        },
+        {
+          path:'active',
+          name:'active',
+          component:active
+        },
+        {
+          path:'completed',
+          name:'completed',
+          component:completed
+        }
+      ],redirect:'all' //默认显示
+    }
+  ]
+})
+```
+
 静态效果
 
+![todoStatic](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoStatic.gif)
 
 
+第四步，状态管理
 
+先来绑定input键盘事件，随后将value数据输出到vuex中进行管理。
+
+静态文件路径：src/components/HelloWorld.vue
+
+```html
+<input type="text" 
+    autofocus="autofocus"
+    autocomplete="off"
+    @keyup.enter="keyupE"  // 绑定回车键盘事件
+    placeholder="你打算做什么？">
+```
+
+```javascript
+<script>
+export default {
+  name: 'HelloWorld',
+  data () {
+    return {
+
+    }
+  },
+  methods:{
+    keyupE(ev){
+      // 获取当前文本框的值
+      console.log(ev.target.value);
+      // 将Value存到Vuex中。
+      // @ 使用 commit 将数据按类型提交到 vuex 中的 mutations。
+      // @ 格式：this.$store.commit('类型',数据)
+      // @ 类型名字不固定，语义化即可，作为变量名的存在。
+      this.$store.commit('add',ev.target.value)
+    }
+  }
+}
+</script>
+```
+
+Vuex文件路径：src/store/index.js
+export default new Vuex.Store({
+   state:{
+      list:[]
+   },
+   mutations:{
+      add:(state,payLoad)=>{
+        // vuex 默认自动传一个状态，再携带一个参数
+        // 也就是状态(state)和载荷(payLoad=input Value)
+        console.log(payLoad)
+        state.list.push(payLoad); // 保存到state，记住只能在mutations中更改操作state。
+      }
+   },
+   actions:{
+      // 不允许在这更改操作state
+      //...
+   }
+})
+```
+
+成功后效果图
+
+![todoCommit](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoCommit.gif)

@@ -147,6 +147,7 @@ import completed from '@/components/completed'
 Vue.use(Router)
 
 export default new Router({
+  mode: 'history',
   routes: [
     {
       path: '/',
@@ -241,11 +242,11 @@ export default new Vuex.Store({
 
 成功后效果图：
 
-![todoCommit2](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoCommit2.gif)
+![todoCommit3](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoCommit3.gif)
 
+Chrome插件神器：`vue-devtools `
 
-监听Vuex变动，可以下载一个Chrome插件神器，`vue-devtools`
+作用：监听Vuex变动
 
-安装教程：https://segmentfault.com/a/1190000009682735
-
+安装：使用[chrome商店](http://www.ggfwzs.com/)下载安装`vue-devtools`
 

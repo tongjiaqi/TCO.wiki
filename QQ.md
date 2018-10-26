@@ -74,19 +74,19 @@ new Vue({
 
 部署状态管理 vuex
 
-★ vuex 的核心是：state，getter，actions，mutations
+如果对vuex不熟练的同学，请跟着教程完成todo试炼，[进入练习](https://github.com/tongjiaqi/TCO/wiki/Vuex-todo)
 
-现在先搭建架子，别把模块分隔好，方便后面编写代码
+现在先搭建架子，分隔好模块方便后面编写代码
 
 新建文件 /src/store/index.js
 
 ```javascript
 import Vue from 'vue'
 import Vuex from 'vuex'
+//import * as xxx 导出所有对象
 import * as actions from './actions'
 import * as getters from './getters'
 import { state, mutations } from './mutations'
-// import nav from './modules/nav'
 
 Vue.use(Vuex)
 
@@ -96,7 +96,6 @@ export default new Vuex.Store({
     state,
     mutations,
     modules: {
-      // nav,
     }
 })
 ```
@@ -120,6 +119,6 @@ export default new Vuex.Store({
 </html>
 ```
 
-### 三、前端登陆模块(vuex)
+封装网络请求，并处理异步
 
-如果对vuex不熟练的同学，请跟着教程完成todo试炼，[进入练习](https://github.com/tongjiaqi/TCO/wiki/Vuex-todo)
+知识点：promise/async/await 处理异步

@@ -528,6 +528,7 @@ export default {
 
 ![todoend](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoend.gif)
 
+源码：[点击下载](https://github.com/tongjiaqi/templet/blob/master/Vuex-todo.zip)
 
 Vuex 流程图：
 

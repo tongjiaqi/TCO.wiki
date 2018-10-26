@@ -9,6 +9,9 @@ Author：佟佳奇
 开发工具：HBuilder
 
 ***
+
+<h2 id='menu'>目录</h2>
+
 * [vue-cli 请求跨域](#a)
 
 * [Vue-cli 调用后台接口](#ajax)
@@ -62,6 +65,7 @@ dev: {
     },
 ```
 
+[返回目录](#menu)
 ***
 
 <h3 id="ajax">Vue-cli 调用后台接口</h3>
@@ -91,6 +95,9 @@ dev: {
 * 自动转换 JSON 数据
 
 * 客户端支持防御 XSRF
+
+[返回目录](#menu)
+***
 
 <h3 id="axios">Axios 网络请求基本操作</h3>
 
@@ -244,13 +251,14 @@ axios.post('login.do', {
 
 后续我将加入，判断Token是否存在、是否失效，权限控制等。
 
-
+[返回目录](#menu)
 ***
 
 <h3 id="vuex">vuex 状态管理</h3>
 
 试炼：[查看详情](https://github.com/tongjiaqi/TCO/wiki/Vuex-todo)
 
+[返回目录](#menu)
 ***
 
 <h3 id="swiper">swiper 实现轮播图</h3>
@@ -310,6 +318,7 @@ export default {
 }
 ```
 
+[返回目录](#menu)
 ***
 
 <h3 id="echarts">Echarts 数据可视化</h3>
@@ -358,7 +367,7 @@ export default {
 
 可以按需引入的模块列表见 https://github.com/ecomfe/echarts/blob/master/index.js
 
-
+[返回目录](#menu)
 ***
 
 <h3 id="socket">socket.io 实时通信</h3>
@@ -394,6 +403,7 @@ Vue.use(VueSocketio, socketio('xxxx:80')); // xxxx 填后台给的socket地址�
 
 ```
 
+[返回目录](#menu)
 ***
 
 上一篇: [Vue进阶篇](https://github.com/tongjiaqi/Training-Course-Outline/wiki/Vue.js-%E8%BF%9B%E9%98%B6%E7%AF%87)

@@ -52,6 +52,8 @@
 
 命令：`cd vxdemo && vue i vuex -S`
 
+***
+
 ### 第二步，部署模块（Vuex）
 
 修改文件：src/main.js
@@ -84,6 +86,8 @@ export default new Vuex.Store({
    }
 })
 ```
+
+***
 
 ### 第三步，搭建静态
 
@@ -203,6 +207,7 @@ export default new Router({
 
 ![todoStatic](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoStatic.gif)
 
+***
 
 ### 第四步，状态管理 - 存数据
 
@@ -254,7 +259,7 @@ export default new Vuex.Store({
    // 同步操作，唯一能够改变 state 的选项。
    mutations:{
       add:(state,payLoad)=>{
-        // 参数说明：state，自身携带Store state，供内部调用，必写。
+        // 参数说明：state，当前的状态对象，必需存在。
         // 参数说明：payLoad 载荷(也就是 input Value 值)
         console.log(payLoad)
         state.list.push(payLoad); // 保存到state
@@ -278,6 +283,8 @@ Chrome插件神器：`vue-devtools `
 作用：监听Vuex变动
 
 安装：使用[chrome商店](http://www.ggfwzs.com/)下载安装`vue-devtools`
+
+***
 
 ### 第五步，状态管理 - 取数据
 
@@ -318,8 +325,208 @@ export default {
 
 效果图：
 
-![todoMapState](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoMapState.gif)
+![todoMapState2](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoMapState2.gif)
 
+***
+
+### 第六步，切换数据
+
+tong：我们需要根据业务需求来切换不同的状态，比如已完成和未完成。
+
+提示：我们可以根据 checked 作为状态，区分已完成和未完成。
+
+修改文件：src/components/HelloWorld.vue
+
+```javascript
+
+<script>
+export default {
+  name: 'HelloWorld',
+  data () {
+    return {
+
+    }
+  },
+  methods:{
+    keyupE(ev){
+      // 注释 this.$store.commit('add',ev.target.value)
+      // 完善input传值数据结构，首次创建Checked应为flase表示未完成。
+      this.$store.commit('add',{text:ev.target.value,isChecked:flase})
+      // 确认后清空输入值
+      ev.target.value = '';
+    }
+  }
+}
+</script>
+```
+
+修改文件：src/components/all.vue
+
+```html
+<template>
+  <div class="all">
+    <p>all</p>
+    <ul>
+      // 记住不要用对象或是数组作为key，需要改写成下面的方式。
+      // @ key相当于是索引的作用，提高循环性能
+      <li v-for="(item, index) in list" :key="index">
+        // 通过双向数据绑定，保存isChecked值，该处双向数据绑定直接影响到vuex Store。
+        <input type="checkbox" v-model="item.isChecked">
+        // 根据 isChecked 值显示删除线
+        <span :class="{del:item.isChecked}">{{item.text}}</span>
+      </li>
+    </ul>
+  </div>
+</template>
+
+<style scoped>
+  .del {
+    text-decoration: line-through;
+  }
+</style>
+```
+
+效果图：
+
+![isChecked](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/isChecked.gif)
+
+**改变状态**
+
+知识点：Vuex Store 的 getter 选项（可以认为是 store 的计算属性）
+
+修改文件：src/store/index.js
+
+```javascript
+export default new Vuex.Store({
+   state:{
+      list:[]
+   },
+   mutations:{
+      add:(state,payLoad)=>{
+        console.log(payLoad)
+        state.list.push(payLoad);
+      }
+   },
+   getters:{
+     //通过 filter 方法来过滤未完成任务清单
+     activelist(state){
+       return state.list.filter(item=>item.isChecked===false)
+     },
+     //通过 filter 方法来过滤已完成任务清单
+     completelist(state){
+      return state.list.filter(item=>item.isChecked===true)
+     },
+     //通过 filter 方法来过滤未完成任务数量
+     activenumber(state){
+      return state.list.filter(item=>item.isChecked===false).length
+     }
+   },
+   actions:{
+      //...
+   }
+})
+```
+
+先来加上个新功能：显示未完成任务数量
+
+知识点：Vuex 的辅助函数 “ mapGetters ”
+
+修改文件：src/components/HelloWorld.vue
+
+```html
+<p>待办事项{{activenumber}}个</p>
+```
+
+```javascript
+<script>
+import { mapGetters } from "vuex";
+export default {
+  name: 'HelloWorld',
+  data () {
+    return {
+
+    }
+  },
+  methods:{
+    keyupE(ev){
+      this.$store.commit('add',{text:ev.target.value,isChecked:false})
+      ev.target.value = '';
+    }
+  },
+  computed:{
+    // 获取未完成数量
+    ...mapGetters(["activenumber"])
+  }
+}
+</script>
+```
+
+修改文件：src/components/active.vue
+
+```html
+<template>
+  <div class="active">
+    <p>active</p>
+    <ul>
+      // 注意改成 activelist 
+      <li v-for="(item, index) in activelist" :key="index">
+        <input type="checkbox" v-model="item.isChecked">
+        <span :class="{del:item.isChecked}">{{item.text}}</span>
+      </li>
+    </ul>
+  </div>
+</template>
+
+<script>
+import { mapGetters } from "vuex";
+export default {
+  name: 'active',
+  data () {
+    return {
+
+    }
+  },
+  computed:{
+    ...mapGetters(["activelist"])
+  }
+}
+</script>
+```
+
+修改文件：src/components/completed.vue
+
+```html
+<template>
+  <div class="completed">
+    <p>completed</p>
+    <ul>
+      <li v-for="(item, index) in completelist" :key="index">
+        <input type="checkbox" v-model="item.isChecked">
+        <span :class="{del:item.isChecked}">{{item.text}}</span>
+      </li>
+    </ul>
+  </div>
+</template>
+
+<script>
+import { mapGetters } from "vuex";
+export default {
+  name: 'completed',
+  data () {
+    return {
+
+    }
+  },
+  computed:{
+    ...mapGetters(["completelist"])
+  }
+}
+</script>
+```
+
+最终效果：
+
+![todoend](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/todoend.gif)
 
 
 Vuex 流程图：

@@ -13,9 +13,11 @@ Author：佟佳奇
 
 * [Vue-cli 调用后台接口](#ajax)
 
-  * [Axios 网络请求基本操作](#Axios)
+  * [Axios 网络请求基本操作](#axios)
 
-  * [Axios 网络请求登录安全Token](#Token)
+  * [Axios 网络请求登录安全Token](#token)
+
+* [vuex](#vuex)
 
 * Vue UI框架
 
@@ -25,11 +27,11 @@ Author：佟佳奇
 
   * [Vue UI 框架对比 elementUI VS iview](https://www.jianshu.com/p/5cee11d69b70)
 
-*   [Swiper 实现轮播图](#Swiper)
+*   [Swiper 实现轮播图](#swiper)
 
-*   [Echarts 数据可视化](#Echarts)
+*   [Echarts 数据可视化](#echarts)
 
-*   [socket.io 实时通信](#Socket)
+*   [socket.io 实时通信](#socket)
 
 ***
 <h3 id="A">vue-cli 请求跨域</h3>
@@ -90,7 +92,7 @@ dev: {
 
 * 客户端支持防御 XSRF
 
-<h3 id="Axios">Axios 网络请求基本操作</h3>
+<h3 id="axios">Axios 网络请求基本操作</h3>
 
 * 引入模块
 
@@ -214,7 +216,7 @@ Vue.prototype.$http = http
     axios.defaults.withCredentials = true;
 ```
 
-<h3 id="Token">Axios 网络请求登录安全Token</h3>
+<h3 id="token">Axios 网络请求登录安全Token</h3>
 
 * 应用场景：每次请求接口时，需要在headers添加对应的Token验证
 
@@ -242,9 +244,16 @@ axios.post('login.do', {
 
 后续我将加入，判断Token是否存在、是否失效，权限控制等。
 
+
 ***
 
-<h3 id="Swiper">swiper 实现轮播图</h3>
+<h3 id="vuex">vuex 状态管理</h3>
+
+试炼：[查看详情](https://github.com/tongjiaqi/TCO/wiki/Vuex-todo)
+
+***
+
+<h3 id="swiper">swiper 实现轮播图</h3>
 
 依赖：`swiper `，输入命令 `npm install --save swiper `
 
@@ -303,7 +312,7 @@ export default {
 
 ***
 
-<h3 id="Echarts">Echarts 数据可视化</h3>
+<h3 id="echarts">Echarts 数据可视化</h3>
 
 依赖：`Echarts`，输入命令 `npm install --save echarts`
 
@@ -352,7 +361,7 @@ export default {
 
 ***
 
-<h3 id="Socket">socket.io 实时通信</h3>
+<h3 id="socket">socket.io 实时通信</h3>
 
 前言：前端与后端交互时，一般都使用ajax，但ajax无法实时获取更新的数据，采用轮询方式开销会非常大,且后端也无法主动推送数据给前端。vue提供了socket.io来解决这个问题，一旦数据进行更新，服务端可主动将数据推送至客户端，常用于消息类推送的场景中。
 

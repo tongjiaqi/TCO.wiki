@@ -101,10 +101,11 @@ Author：佟佳奇
 　　2. 路由视图指路由映射对应组件的渲染位置；（见文档[路由视图](#c2-3)篇）
 
 　　3. 路由导航指可以使地址栏发生变化的导航链接。（见文档[路由导航](#c2-4)篇）
+
 [返回目录](#menu)
 ***
 
-<h3 id="c2-1">Vue 路由搭建</h3>
+<h2 id="c2-1">Vue 路由搭建</h2>
 
 ★★★ 在用 `vue-cli` 搭建项目过程中安装过 `vue-router` ，则无需配置，可跳过此章节到[Vue路由解析](#c3)。
 
@@ -168,7 +169,10 @@ new Vue({
 
 ![http](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/http.png)
 
-<h3 id="C2-2">Vue 路由解析</h3>
+[返回目录](#menu)
+***
+
+<h2 id="c2-2">Vue 路由解析</h2>
 
 　　输入网址后，页面是如何输出内容的？ 如何显示我自己的写的页面呢？
 
@@ -204,7 +208,10 @@ export default new Router({
 
 ![routerJS](https://github.com/tongjiaqi/images/blob/master/Training-Course-Outline/Vue/vue-routerJS.png)
 
-<h3 id="C2-3">Vue 路由视图</h3>
+[返回目录](#menu)
+***
+
+<h2 id="c2-3">Vue 路由视图</h2>
 
 　　定义：路由视图指路由映射对应组件的渲染位置
 
@@ -251,14 +258,16 @@ export default new Router({
 })
 ```
 
-
-
-<h3 id="C2-4">Vue 路由导航</h3>
-
-
+[返回目录](#menu)
 ***
 
-<h3 id="C3">Vue 组件</h3>
+<h2 id="c2-4">Vue 路由导航</h2>
+
+
+[返回目录](#menu)
+***
+
+<h2 id="c3">Vue 组件</h2>
 
 组件通讯：父传子
 
@@ -266,6 +275,7 @@ export default new Router({
 
 组件通讯：兄弟传(同级)
 
+[返回目录](#menu)
 ***
 
 上一篇: [Vue进阶篇](https://github.com/tongjiaqi/Training-Course-Outline/wiki/Vue.js-%E8%BF%9B%E9%98%B6%E7%AF%87)

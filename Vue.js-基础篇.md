@@ -8,28 +8,28 @@ Author：佟佳奇
 
 ***
 
-<h2 id="menu">Content 目录</h2>
+<h2 id="menu">目录</h2>
 
-*   [前言](#B)
-*   [Hello World](#B1)
+*   [前言](#b)
+*   [Hello World](#b1)
     *  结构解析
-*   [内置指令](#B2)
+*   [内置指令](#b2)
     *  数据渲染
     *  条件渲染
     *  特殊指令
     *  绑定、监听、语法糖
     *  小实例：ToduList 留言板
-*   [计算属性](#B3)
+*   [计算属性](#b3)
 *   <s>过滤器</s>
-*   [组件基础](#B4)
+*   [组件基础](#b4)
     *  组件与复用
-*   [综合实例](#B5)
+*   [综合实例](#b5)
     *  ToduList 任务管理应用、待办列表
-*   [生命周期](#B6)
+*   [生命周期](#b6)
     *  生命周期钩子
 * * *
 
-<h2 id="B">前言</h2>
+<h2 id="b">前言</h2>
 
 **敲黑板，记笔记**
 
@@ -41,7 +41,10 @@ Author：佟佳奇
 
 引入框架：`<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>`
 
-<h2 id="B1">Hello World</h2>
+[返回目录](#menu)
+***
+
+<h2 id="b1">Hello World</h2>
 
 最终效果：
 
@@ -137,10 +140,9 @@ var app = new Vue({
 > Vue 实例也代理了 data 对象上所有的属性，因此访问 app.message 等价于访问 app.$data.message。
 
 [返回目录](#menu)
-
 ***
 
-<h2 id="B2">内置指令</h2>
+<h2 id="b2">内置指令</h2>
 
 > 指令（Directives）是 vue 自定以 `v-` 开头的**自定义属性**，每个不同的属性都有各自不同的意义和功能。它绑定一个表达式，并就并将一些特性应用到DOM上，其主要职责就是当其表达式的值改变时，相应将某些行为应用到DOM上。
 
@@ -158,7 +160,7 @@ var app = new Vue({
 
 * [小实例：ToduList 留言板](#Directives5)
 
-<h3 id='Directives1'>1、数据渲染</h3>
+#### 1、数据渲染
 
 最终效果：
 
@@ -209,7 +211,7 @@ var app = new Vue({
 
 * 除了v-model其他皆是单向数据绑定。数据对象上的值改变，插值会发生变化，但是当插值发生变化并不会影响数据对象的值。
 
-<h3 id='Directives2'>2、条件渲染</h3>
+#### 2、条件渲染
 
 最终效果：
 
@@ -242,7 +244,7 @@ var app = new Vue({
 </script>
 ```
 
-<h3 id='Directives3'>3、特殊指令</h3>
+#### 3、特殊指令
 
 ```html
 <style>
@@ -265,7 +267,7 @@ var app = new Vue({
 </script>
 ```
 
-<h3 id='Directives4'>4、绑定、监听、语法糖</h3>
+#### 4、绑定、监听、语法糖
 
 * 属性绑定：v-bind
 
@@ -319,8 +321,7 @@ var app = new Vue({
 </script>
 ```
 
-
-<h3 id='Directives5'>5、ToduList 留言板</h3>
+#### 5、ToduList 留言板
 
 最终效果如下：
 
@@ -358,10 +359,9 @@ export default {
 ```
 
 [返回目录](#menu)
-
 ***
 
-<h2 id="B3">计算属性</h2>
+<h2 id="b3">计算属性</h2>
 
 　　模板内的表达式非常便利，但是设计它们的初衷是用于简单运算的。在模板中放入太多的逻辑会让模板过重且难以维护。例如：
 
@@ -404,10 +404,9 @@ Original message: "Hello"
 Computed reversed message: "olleH"
 
 [返回目录](#menu)
-
 ***
 
-<h2 id="B4">组件</h2>
+<h2 id="b4">组件</h2>
 
 　　**组件(Component)是Vue.js最核心的功能**
 
@@ -492,10 +491,9 @@ Computed reversed message: "olleH"
 ```
 
 [返回目录](#menu)
-
 ***
 
-<h2 id="B5">实例</h2>
+<h2 id="b5">实例</h2>
 
 **ToduList 任务管理应用、待办列表**
 
@@ -645,10 +643,9 @@ export default {
 ```
 
 [返回目录](#menu)
-
 ***
 
-<h3 id="B6">生命周期</h3>
+<h2 id="b6">生命周期</h2>
 
 官网API：https://cn.vuejs.org/v2/api/#实例方法-生命周期
 
@@ -801,6 +798,7 @@ var app = new Vue({
 
 　　Vue 实例销毁后调用。调用后，Vue 实例指示的所有东西都会解绑定，所有的事件监听器会被移除，所有的子实例也会被销毁。
 
+[返回目录](#menu)
 ***
 
 上一篇: [Vue入坑](https://github.com/tongjiaqi/Training-Course-Outline/wiki/Vue.js-%E5%85%A5%E5%9D%91%E7%AF%87)

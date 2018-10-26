@@ -9,7 +9,7 @@ Author：佟佳奇
 开发工具：HBuilder
 
 ***
-* [vue-cli 请求跨域](#A)
+* [vue-cli 请求跨域](#a)
 
 * [Vue-cli 调用后台接口](#ajax)
 
@@ -34,7 +34,7 @@ Author：佟佳奇
 *   [socket.io 实时通信](#socket)
 
 ***
-<h3 id="A">vue-cli 请求跨域</h3>
+<h3 id="a">vue-cli 请求跨域</h3>
 
 方法：在webpack内配置proxyTable
 

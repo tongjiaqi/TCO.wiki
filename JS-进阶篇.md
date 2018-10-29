@@ -16,3 +16,7 @@
 
    《 你不知道的JavaScript 》(上、中、下卷) Kyle Simpson 著
 
+需要熟知：ECMAScript5、ECMAScript6、ECMAScript7...
+
+延伸拓展：TypeScript
+

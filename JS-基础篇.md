@@ -1,3 +1,17 @@
 # JS 基础篇
 
-**该篇包含 作用域、闭包、this指向；数据结构、数据类型、数据转换**
+ECMAScript、DOM、BOM
+
+JS语言规范：ECMAScript3、ECMAScript5、ECMAScript6
+
+变量与常量：声明与定义(var、let、const)、全局变量、局部变量、块级变量，变量作用域、作用域链、变量提升，常量。
+
+数据结构、数据类型、数据转换
+
+函数：普通函数、构造函数、匿名函数、箭头函数，this指针、原型、闭包、继承、类
+
+异步：Promise
+
+模块：import、export
+
+

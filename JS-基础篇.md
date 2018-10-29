@@ -14,4 +14,5 @@ JS语言规范：ECMAScript3、ECMAScript5、ECMAScript6
 
 模块：import、export
 
+推荐书籍：《 javascript核心技术开发解密 》 阳波 著
 

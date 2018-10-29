@@ -16,3 +16,8 @@ JS语言规范：ECMAScript3、ECMAScript5、ECMAScript6
 
 推荐书籍：《 javascript核心技术开发解密 》 阳波 著
 
+研究书籍：《 JavaScript高级程序设计 》
+
+         《 JavaScript权威指南 》、
+
+         《 你不知道的JavaScript 》(上、中、下卷) Kyle Simpson 著

@@ -6,9 +6,9 @@
 + [Hello World](#helloWorld)
 + [搭建 NodeJS Web 应用解读](#nodejs_web)
 + [快速创建 NodeJS Web 应用](#go_nodejs)
-    * 框架及工具类
-    * Express-Generator
-    * Koa-Generator
+    * [框架及工具类](#go_nodejs)
+    * [Express-Generator](#go_nodejs)
+    * [Koa-Generator](#go_nodejs)
 
 <h2 id="introduction">前言</h2>
 
@@ -107,6 +107,7 @@ helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
   express -h
   //搭建命令
   express --view=pug
+  //安装依赖并运行
   //运行命令
   npm start
 ```
@@ -120,8 +121,8 @@ helloworld.gif ( ↓ 图片过大，建议保存到本地进行高清查看 )
   koa2 -h
   //搭建命令，obj是你的项目名，非必填项，为空则不新建文件夹，以根目录为主搭建项目。
   koa2 obj
-  //运行命令
-  npm start
+  //安装依赖并运行
+  npm i && npm start
 ```
 
 [返回目录](#menu)

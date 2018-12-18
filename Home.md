@@ -143,7 +143,7 @@
   * 加密算法：RSA、AES、BASE64、MD5、SHA1、SHA256、GZIP
 
 
-## [课外分享（查看详情）](https://github.com/tongjiaqi/Training-Course-Outline/wiki/%E7%AB%99%E5%A4%96%E6%8E%A8%E8%8D%90)
+## [课外分享（查看详情）](https://github.com/tongjiaqi/TCO/wiki/%E8%AF%BE%E5%A4%96%E5%88%86%E4%BA%AB)
 
 * 排序算法可视化
 
